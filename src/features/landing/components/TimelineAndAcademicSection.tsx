@@ -7,14 +7,16 @@ import {
   BookOpen,
   CheckCircle2,
   ExternalLink,
-  Facebook,
   GraduationCap,
   History,
   Mic2,
   Send,
   Sparkles,
-  Youtube,
 } from "lucide-react";
+import {
+  FacebookBrandIcon,
+  YouTubeBrandIcon,
+} from "@/shared/components/BrandIcons";
 import { cn } from "@/shared/lib/utils";
 
 export function TimelineAndAcademicSection() {
@@ -273,8 +275,8 @@ export function TimelineAndAcademicSection() {
                 ch.platform === "telegram"
                   ? Send
                   : ch.platform === "youtube"
-                  ? Youtube
-                  : Facebook;
+                  ? YouTubeBrandIcon
+                  : FacebookBrandIcon;
 
               return (
                 <motion.a

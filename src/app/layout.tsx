@@ -1,22 +1,33 @@
 import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Cairo, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { Toaster } from "sonner";
 import { BookingAndTransitionProvider } from "@/features/landing/context/BookingAndTransitionContext";
 import "./globals.css";
 
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+const cairo = localFont({
+  src: [
+    {
+      path: "./fonts/Cairo-Arabic.woff2",
+      weight: "200 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Cairo-Latin.woff2",
+      weight: "200 900",
+      style: "normal",
+    },
+  ],
   variable: "--font-cairo",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+const plusJakarta = localFont({
+  src: "./fonts/PlusJakartaSans-Latin.woff2",
+  weight: "200 800",
+  style: "normal",
   variable: "--font-jakarta",
   display: "swap",
 });
@@ -29,6 +40,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ),
   title:
     "د. إسلام عبد الله كريمة | استشاري جراحة الأنف والأذن والحنجرة وجراحات الرأس والرقبة — Dr. Eslam Karima",
   description:

@@ -4,7 +4,6 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import {
   CalendarCheck,
-  Facebook,
   FileDown,
   Mail,
   MapPin,
@@ -13,8 +12,11 @@ import {
   Send,
   ShieldAlert,
   ShieldCheck,
-  Youtube,
 } from "lucide-react";
+import {
+  FacebookBrandIcon,
+  YouTubeBrandIcon,
+} from "@/shared/components/BrandIcons";
 import { DR_ESLAM_CONTACT } from "@/data/dr-eslam-data";
 import { BrandLogo } from "./BrandLogo";
 
@@ -74,7 +76,7 @@ export function FooterAndMobileBar() {
                   aria-label="YouTube Surgical Channel"
                   className="flex size-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-white transition-all hover:border-red-400 hover:bg-[#DC2626]"
                 >
-                  <Youtube className="size-4" />
+                  <YouTubeBrandIcon className="size-4" />
                 </a>
                 <a
                   href="https://facebook.com/share/1MZBRxNTiq"
@@ -83,7 +85,7 @@ export function FooterAndMobileBar() {
                   aria-label="Facebook Health Education Page"
                   className="flex size-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-white transition-all hover:border-blue-400 hover:bg-[#2563EB]"
                 >
-                  <Facebook className="size-4" />
+                  <FacebookBrandIcon className="size-4" />
                 </a>
                 <a
                   href="/cv/Dr-Eslam-Karima-CV.pdf"

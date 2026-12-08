@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import {
@@ -41,21 +41,14 @@ const LOCATION_DATA = [
 
 export function BookingAndLocationsSection() {
   const t = useTranslations("Booking");
-  const { selectedService } = useLandingContext();
+  const { selectedService, setSelectedService } = useLandingContext();
 
   const [activeLocationIdx, setActiveLocationIdx] = useState(0);
   const [patientName, setPatientName] = useState("");
   const [patientPhone, setPatientPhone] = useState("");
-  const [serviceChoice, setServiceChoice] = useState("");
   const [visitType, setVisitType] = useState("new");
   const [preferredTime, setPreferredTime] = useState("");
   const [notes, setNotes] = useState("");
-
-  useEffect(() => {
-    if (selectedService) {
-      setServiceChoice(selectedService);
-    }
-  }, [selectedService]);
 
   const defaultServiceOptions = [
     t("form.serviceGeneral"),
@@ -66,7 +59,7 @@ export function BookingAndLocationsSection() {
     t("form.serviceEndoscopy"),
   ];
 
-  const effectiveService = serviceChoice || defaultServiceOptions[0];
+  const effectiveService = selectedService || defaultServiceOptions[0];
   const activeLoc = LOCATION_DATA[activeLocationIdx];
 
   const handleBookingSubmit = (e: React.FormEvent) => {
@@ -333,7 +326,7 @@ export function BookingAndLocationsSection() {
                   </label>
                   <select
                     value={effectiveService}
-                    onChange={(e) => setServiceChoice(e.target.value)}
+                    onChange={(e) => setSelectedService(e.target.value)}
                     className="h-12 w-full rounded-2xl border border-slate-200/90 bg-slate-50/70 px-4 text-sm sm:text-base font-semibold text-slate-900 outline-none transition-all focus:border-[#1D4ED8] focus:bg-white focus:ring-4 focus:ring-[#1D4ED8]/15"
                   >
                     {selectedService &&

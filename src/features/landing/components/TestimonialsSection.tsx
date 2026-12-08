@@ -66,9 +66,17 @@ export function TestimonialsSection() {
                 onDragEnd={(_, info) => {
                   const threshold = 45;
                   if (info.offset.x < -threshold) {
-                    isRTL ? prevSlide() : nextSlide();
+                    if (isRTL) {
+                      prevSlide();
+                    } else {
+                      nextSlide();
+                    }
                   } else if (info.offset.x > threshold) {
-                    isRTL ? nextSlide() : prevSlide();
+                    if (isRTL) {
+                      nextSlide();
+                    } else {
+                      prevSlide();
+                    }
                   }
                 }}
                 initial={{ opacity: 0, scale: 0.97 }}
