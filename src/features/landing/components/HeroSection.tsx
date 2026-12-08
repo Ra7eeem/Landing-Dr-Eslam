@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import {
   Award,
   BadgeCheck,
@@ -14,186 +15,171 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { DR_ESLAM_CONTACT, HERO_CONTENT } from "@/data/dr-eslam-data";
-import { useLanguage } from "../context/LanguageContext";
+import { DR_ESLAM_CONTACT } from "@/data/dr-eslam-data";
 
 export function HeroSection() {
-  const { lang, t } = useLanguage();
+  const t = useTranslations("Hero");
 
-  const whatsappMsg = encodeURIComponent(
-    lang === "ar"
-      ? "مرحباً عيادة د. إسلام عبد الله كريمة، أرغب في الاستفسار وحجز موعد كشف."
-      : "Hello Dr. Eslam Karima's Clinic, I would like to book an ENT consultation."
-  );
+  const pillars = [t("pillar1"), t("pillar2"), t("pillar3"), t("pillar4")];
+  const whatsappMsg = encodeURIComponent(t("whatsappDefaultMsg"));
 
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#06152B] pt-24 pb-16 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28 text-white"
+      className="relative overflow-hidden bg-gradient-to-br from-[#0B1A4F] via-[#0A164E] to-[#061038] pt-24 pb-16 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28 text-white"
     >
-      {/* Subtle Architectural Luxury Mesh & Grid */}
+      {/* Ambient Royal Blue & Gold Aura */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -top-36 start-1/4 h-[440px] w-[440px] rounded-full bg-[#0D9488]/22 blur-[120px]" />
-        <div className="absolute top-1/3 -end-24 h-[420px] w-[420px] rounded-full bg-[#C89D54]/18 blur-[130px]" />
-        <div className="absolute bottom-0 start-0 h-[320px] w-[320px] rounded-full bg-[#1D4ED8]/15 blur-[110px]" />
+        <div className="absolute top-12 -end-20 h-96 w-96 rounded-full bg-[#1D4ED8]/30 blur-[110px]" />
+        <div className="absolute bottom-8 start-6 h-80 w-80 rounded-full bg-[#F5B800]/18 blur-[110px]" />
         <div
-          className="absolute inset-0 opacity-[0.05]"
+          className="absolute inset-0 opacity-[0.045]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.8) 1px, transparent 0)",
+              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.9) 1px, transparent 0)",
             backgroundSize: "28px 28px",
           }}
         />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Text & Conversion Column */}
           <div className="lg:col-span-7 order-2 lg:order-1 text-center lg:text-start">
-            {/* Top Accreditation Pill */}
+            {/* Live Kicker Indicator */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 rounded-full border border-[#C89D54]/40 bg-[#C89D54]/12 px-4 py-1.5 text-xs sm:text-sm font-bold text-[#F3D49B] backdrop-blur-sm"
+              transition={{ duration: 0.4 }}
+              className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 rounded-full border border-[#F5B800]/40 bg-[#F5B800]/12 px-4 py-1.5 text-xs sm:text-sm font-bold text-[#FDE08D] backdrop-blur-sm"
             >
-              <Sparkles className="size-3.5 text-[#E5BE77] shrink-0" />
-              <span>{t(HERO_CONTENT.topPill)}</span>
+              <Sparkles className="size-3.5 text-[#F5B800] shrink-0" />
+              <span>{t("topPill")}</span>
             </motion.div>
 
-            {/* Doctor Name */}
+            {/* Doctor Full Name */}
             <motion.h1
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.16]"
+              transition={{ duration: 0.48, delay: 0.06 }}
+              className="mt-5 text-3xl font-black tracking-tight text-white sm:text-5xl lg:text-[3.3rem] lg:leading-[1.15]"
             >
-              {t(HERO_CONTENT.name)}
+              {t("name")}
             </motion.h1>
 
             {/* Consultant Title */}
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.14 }}
-              className="mt-3 bg-gradient-to-r from-[#5EEAD4] via-[#E5BE77] to-[#F3D49B] bg-clip-text text-lg sm:text-2xl font-bold text-transparent"
+              transition={{ duration: 0.48, delay: 0.12 }}
+              className="mt-3 text-lg sm:text-2xl font-extrabold text-[#F5B800]"
             >
-              {t(HERO_CONTENT.title)}
+              {t("title")}
             </motion.p>
 
             {/* 4 Pillars from CV */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              transition={{ duration: 0.48, delay: 0.18 }}
               className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2"
             >
-              {HERO_CONTENT.pillars.map((pillar, idx) => (
+              {pillars.map((pillar, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-white/7 px-3 py-1 text-xs sm:text-sm font-semibold text-slate-200 backdrop-blur-sm"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3.5 py-1 text-xs sm:text-sm font-semibold text-slate-100 backdrop-blur-sm"
                 >
-                  <span className="size-1.5 rounded-full bg-[#2DD4BF]" />
-                  {t(pillar)}
+                  <span className="size-1.5 rounded-full bg-[#F5B800]" />
+                  {pillar}
                 </span>
               ))}
             </motion.div>
 
-            {/* Executive Value Proposition */}
+            {/* Executive Summary */}
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.26 }}
-              className="mt-5 max-w-2xl mx-auto lg:mx-0 text-sm sm:text-base lg:text-lg leading-relaxed text-slate-300"
+              transition={{ duration: 0.48, delay: 0.24 }}
+              className="mt-5 max-w-2xl mx-auto lg:mx-0 text-sm sm:text-base lg:text-lg leading-relaxed text-white/82"
             >
-              {t(HERO_CONTENT.bioSummary)}
+              {t("bioSummary")}
             </motion.p>
 
-            {/* High-Impact CTA Suite */}
+            {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.32 }}
+              transition={{ duration: 0.48, delay: 0.3 }}
               className="mt-7 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3"
             >
               <a
                 href="#booking"
-                className="group inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl sm:rounded-full bg-gradient-to-r from-[#C89D54] via-[#DFB66C] to-[#ECC985] px-7 text-base font-extrabold text-[#06152B] shadow-xl shadow-[#C89D54]/25 transition-all duration-200 hover:scale-[1.02] hover:brightness-105 active:scale-[0.98]"
+                className="inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl sm:rounded-full bg-[#F5B800] px-7 text-base font-black text-[#0A164E] shadow-xl shadow-[#F5B800]/25 transition-all duration-200 hover:bg-amber-400 hover:scale-[1.02] active:scale-[0.98]"
               >
-                <CalendarCheck className="size-5 stroke-[2.3]" />
-                <span>{t(HERO_CONTENT.primaryCta)}</span>
+                <CalendarCheck className="size-5 stroke-[2.4]" />
+                <span>{t("primaryCta")}</span>
               </a>
 
               <a
                 href={`https://wa.me/${DR_ESLAM_CONTACT.whatsappNumber}?text=${whatsappMsg}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl sm:rounded-full border border-emerald-400/30 bg-[#16A34A] px-6 text-base font-bold text-white shadow-lg shadow-emerald-900/30 transition-all duration-200 hover:bg-[#15803D] hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl sm:rounded-full border border-emerald-400/30 bg-[#16A34A] px-6 text-base font-bold text-white shadow-lg shadow-emerald-950/30 transition-all duration-200 hover:bg-[#15803D] hover:scale-[1.02] active:scale-[0.98]"
               >
                 <MessageCircle className="size-5" />
-                <span>{t(HERO_CONTENT.whatsappCta)}</span>
+                <span>{t("whatsappCta")}</span>
               </a>
 
               <a
                 href="/cv/Dr-Eslam-Karima-CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-2xl sm:rounded-full border border-white/20 bg-white/8 px-5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white/15 active:scale-[0.98]"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-2xl sm:rounded-full border border-white/25 bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white/18 active:scale-[0.98]"
               >
-                <FileDown className="size-4 text-[#E5BE77]" />
-                <span>
-                  {lang === "ar" ? "السيرة الذاتية PDF" : "Official CV"}
-                </span>
+                <FileDown className="size-4 text-[#F5B800]" />
+                <span>{t("cvCta")}</span>
               </a>
             </motion.div>
 
-            {/* Instant Trust Highlights Strip */}
+            {/* 3 Quick Credential Cards */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.38 }}
+              transition={{ duration: 0.5, delay: 0.36 }}
               className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-start"
             >
-              <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 backdrop-blur-sm">
-                <Award className="size-5 text-[#E5BE77] shrink-0" />
+              <div className="flex items-center gap-2.5 rounded-2xl border border-white/12 bg-white/[0.06] px-3.5 py-2.5 backdrop-blur-sm">
+                <Award className="size-5 text-[#F5B800] shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-white truncate">
-                    {lang === "ar"
-                      ? "طب قصر العيني – جامعة القاهرة"
-                      : "Cairo University Medicine"}
+                    {t("highlight1Title")}
                   </p>
                   <p className="text-[11px] text-slate-300 truncate">
-                    {lang === "ar"
-                      ? "جيد جداً مع مرتبة الشرف (2010)"
-                      : "Very Good with Honors (2010)"}
+                    {t("highlight1Sub")}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 backdrop-blur-sm">
-                <BadgeCheck className="size-5 text-[#2DD4BF] shrink-0" />
+              <div className="flex items-center gap-2.5 rounded-2xl border border-white/12 bg-white/[0.06] px-3.5 py-2.5 backdrop-blur-sm">
+                <BadgeCheck className="size-5 text-[#38BDF8] shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-white truncate">
-                    {lang === "ar"
-                      ? "الزمالة المصرية (ديسمبر 2020)"
-                      : "Egyptian ENT Fellowship"}
+                    {t("highlight2Title")}
                   </p>
                   <p className="text-[11px] text-slate-300 truncate">
-                    {lang === "ar"
-                      ? "مدرب معتمد رقم 7410"
-                      : "Official Trainer No. 7410"}
+                    {t("highlight2Sub")}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 backdrop-blur-sm">
-                <MapPin className="size-5 text-[#5EEAD4] shrink-0" />
+              <div className="flex items-center gap-2.5 rounded-2xl border border-white/12 bg-white/[0.06] px-3.5 py-2.5 backdrop-blur-sm">
+                <MapPin className="size-5 text-[#F5B800] shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-white truncate">
-                    {lang === "ar" ? "كفر الشيخ، مصر" : "Kafr El-Sheikh, Egypt"}
+                    {t("highlight3Title")}
                   </p>
                   <p className="text-[11px] text-slate-300 truncate" dir="ltr">
                     {DR_ESLAM_CONTACT.phoneDisplay}
@@ -203,82 +189,64 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Doctor Portrait Luxury Frame Column */}
-          <div className="lg:col-span-5 order-1 lg:order-2">
+          {/* Extracted Hero Section Photo (`/profile-doctor.png` + `/background-landing.svg`) */}
+          <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center items-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mx-auto max-w-[300px] sm:max-w-[360px] lg:max-w-[400px]"
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-[290px] sm:max-w-[380px] lg:max-w-[430px] aspect-[560/710] mx-auto select-none"
             >
-              {/* Decorative Gold Halo Ring */}
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-[2.6rem] bg-gradient-to-tr from-[#0D9488]/40 via-[#C89D54]/50 to-white/20 blur-xl opacity-75"
+              {/* Extracted Geometric Curved Backdrop (`/background-landing.svg`) */}
+              <Image
+                src="/background-landing.svg"
+                alt=""
+                fill
+                unoptimized
+                preload
+                className="object-contain pointer-events-none select-none z-0"
               />
 
-              {/* Main Luxury Portrait Card */}
-              <div className="relative overflow-hidden rounded-[2.25rem] border-2 border-[#C89D54]/55 bg-gradient-to-b from-white via-slate-50 to-slate-100 p-2.5 shadow-2xl">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.8rem] bg-white">
-                  <Image
-                    src="/images/dr-eslam-portrait.png"
-                    alt={t(HERO_CONTENT.name)}
-                    fill
-                    preload
-                    fetchPriority="high"
-                    quality={95}
-                    sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 400px"
-                    className="object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
-                  />
-
-                  {/* Subtle Bottom Name Gradient Overlay */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06152B]/95 via-[#06152B]/60 to-transparent pt-14 pb-3.5 px-4 text-white">
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
-                          <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          {lang === "ar"
-                            ? "متاح لحجز الاستشارات"
-                            : "Accepting Consultations"}
-                        </span>
-                        <p className="mt-1 text-sm font-extrabold text-white">
-                          {lang === "ar"
-                            ? "نائب رئيس قسم الأنف والأذن"
-                            : "Deputy Head of ENT Dept."}
-                        </p>
-                      </div>
-                      <div className="rounded-2xl bg-[#C89D54] px-3 py-1.5 text-center text-[#06152B] shadow-md">
-                        <p className="text-base font-black leading-none">13+</p>
-                        <p className="text-[10px] font-bold leading-tight">
-                          {lang === "ar" ? "عاماً خبرة" : "Yrs Exp."}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              {/* Extracted Transparent Doctor Hero Photo (`/profile-doctor.png`) aligned to SVG */}
+              <div
+                className="absolute top-0 bottom-0 z-10 pointer-events-none"
+                style={{
+                  left: "5.357%",
+                  width: "90.017%",
+                  height: "100%",
+                }}
+              >
+                <Image
+                  src="/profile-doctor.png"
+                  alt={t("portraitAlt")}
+                  fill
+                  preload
+                  fetchPriority="high"
+                  quality={95}
+                  sizes="(max-width: 640px) 290px, (max-width: 1024px) 380px, 430px"
+                  className="object-contain object-bottom drop-shadow-[0_22px_36px_rgba(0,0,0,0.45)]"
+                />
               </div>
 
-              {/* Floating Badge 1: SCFHS Consultant (GPU transform only) */}
+              {/* Floating Badge 1: SCFHS Consultant */}
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{
-                  duration: 4.5,
+                  duration: 4.4,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="hidden sm:flex absolute -start-7 top-7 items-center gap-2.5 rounded-2xl border border-emerald-400/35 bg-[#071F3A]/95 px-3.5 py-2.5 shadow-xl backdrop-blur-md"
+                className="hidden sm:flex absolute -start-5 top-8 z-20 items-center gap-2.5 rounded-2xl border border-emerald-400/40 bg-[#07133D]/95 px-3.5 py-2.5 shadow-xl backdrop-blur-md"
               >
                 <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
                   <ShieldCheck className="size-5" />
                 </div>
                 <div className="text-start">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-                    SCFHS • VALID & ACTIVE
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                    {t("scfhsFloatTop")}
                   </p>
                   <p className="text-xs font-extrabold text-white">
-                    {lang === "ar"
-                      ? "استشاري معتمد بالسعودية"
-                      : "Consultant ENT (Saudi)"}
+                    {t("scfhsFloatTitle")}
                   </p>
                 </div>
               </motion.div>
@@ -287,21 +255,24 @@ export function HeroSection() {
               <motion.div
                 animate={{ y: [0, 6, 0] }}
                 transition={{
-                  duration: 5,
+                  duration: 4.8,
                   repeat: Infinity,
                   ease: "easeInOut",
                   delay: 0.6,
                 }}
-                className="hidden sm:flex absolute -end-6 bottom-24 items-center gap-2.5 rounded-2xl border border-[#C89D54]/45 bg-[#071F3A]/95 px-3.5 py-2.5 shadow-xl backdrop-blur-md"
+                className="hidden sm:flex absolute -end-4 bottom-8 z-20 items-center gap-2.5 rounded-2xl border border-[#F5B800]/50 bg-[#07133D]/95 px-3.5 py-2.5 shadow-xl backdrop-blur-md"
               >
-                <div className="flex size-9 items-center justify-center rounded-xl bg-[#C89D54]/20 text-[#E5BE77]">
+                <div className="flex size-9 items-center justify-center rounded-xl bg-[#F5B800]/20 text-[#F5B800]">
                   <CheckCircle2 className="size-5" />
                 </div>
                 <div className="text-start">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#E5BE77]">
-                    DATAFLOW VERIFIED
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#F5B800]">
+                    {t("dataflowFloatTop")}
                   </p>
-                  <p className="text-[11px] font-mono font-semibold text-slate-200">
+                  <p
+                    dir="ltr"
+                    className="text-[11px] font-mono font-bold text-slate-200"
+                  >
                     ID: {DR_ESLAM_CONTACT.dataflowId}
                   </p>
                 </div>

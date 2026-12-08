@@ -1,11 +1,15 @@
+import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Cairo, Plus_Jakarta_Sans } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
 import { Toaster } from "sonner";
+import { BookingAndTransitionProvider } from "@/features/landing/context/BookingAndTransitionContext";
 import "./globals.css";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-cairo",
   display: "swap",
 });
@@ -21,25 +25,54 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#071932",
+  themeColor: "#0A164E",
 };
 
 export const metadata: Metadata = {
   title:
     "د. إسلام عبد الله كريمة | استشاري جراحة الأنف والأذن والحنجرة وجراحات الرأس والرقبة — Dr. Eslam Karima",
   description:
-    "الموقع الرسمي للدكتور إسلام عبد الله محمد كريمة — استشاري جراحة الأنف والأذن والحنجرة وجراحات الرأس والرقبة، نائب رئيس قسم الأنف والأذن ورئيس قسم الأبحاث الإكلينيكية بمستشفى كفر الشيخ العام، مدرب الزمالة المصرية، واستشاري معتمد بالهيئة السعودية للتخصصات الصحية (SCFHS). خبرة أكثر من 13 عاماً في مناظير الجيوب الأنفية، جراحات الأذن الميكروسكوبية والمنظارية، وجراحات الشخير والكوبليشن.",
-  keywords: [
-    "دكتور إسلام عبد الله كريمة",
-    "Dr. Eslam Abdallah Mohammed Karima",
-    "استشاري أنف وأذن وحنجرة كفر الشيخ",
-    "Consultant Otolaryngologist ENT",
-    "جراحة مناظير الجيوب الأنفية FESS",
-    "جراحة الأذن الميكروسكوبية والمنظارية",
-    "جراحة الكوبليشن والشخير",
-    "SCFHS ENT Consultant",
-  ],
+    "عيادة د. إسلام عبد الله محمد كريمة — استشاري جراحة الأنف والأذن والحنجرة وجراحات الرأس والرقبة، نائب رئيس قسم الأنف والأذن ورئيس قسم الأبحاث الإكلينيكية بمستشفى كفر الشيخ العام، مدرب الزمالة المصرية، واستشاري معتمد بالهيئة السعودية للتخصصات الصحية (SCFHS).",
+  openGraph: {
+    type: "website",
+    title:
+      "د. إسلام عبد الله محمد كريمة | استشاري جراحة الأنف والأذن والحنجرة — Dr. Eslam Karima",
+    description:
+      "خبرة أكثر من 13 عاماً في جراحات مناظير الجيوب الأنفية، جراحات الأذن الميكروسكوبية والمنظارية، وجراحات الشخير والكوبليشن والرأس والرقبة.",
+    images: [
+      {
+        url: "/profile-doctor.png",
+        width: 1008,
+        height: 1420,
+        alt: "Dr. Eslam Abdallah Mohammed Karima",
+      },
+    ],
+  },
 };
+
+async function IntlProviderShell({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+  const dir = locale === "ar" ? "rtl" : "ltr";
+
+  return (
+    <div
+      dir={dir}
+      lang={locale}
+      className="min-h-dvh flex flex-col bg-[#F8FAFC] text-[#0B192C]"
+    >
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        <BookingAndTransitionProvider>{children}</BookingAndTransitionProvider>
+        <Toaster
+          position="top-center"
+          dir={dir}
+          richColors
+          closeButton
+        />
+      </NextIntlClientProvider>
+    </div>
+  );
+}
 
 export default function RootLayout({
   children,
@@ -53,9 +86,16 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${cairo.variable} ${plusJakarta.variable} antialiased`}
     >
-      <body className="min-h-dvh flex flex-col bg-[#F8FAFC] text-[#0B192C] selection:bg-[#0D9488]/20 selection:text-[#071932]">
-        {children}
-        <Toaster position="top-center" richColors closeButton />
+      <body className="min-h-dvh flex flex-col bg-[#F8FAFC] text-[#0B192C] selection:bg-[#F5B800]/30 selection:text-[#0A164E]">
+        <Suspense
+          fallback={
+            <div className="min-h-dvh bg-[#0A164E] flex items-center justify-center">
+              <div className="size-14 rounded-2xl border border-white/20 bg-white/10 animate-pulse" />
+            </div>
+          }
+        >
+          <IntlProviderShell>{children}</IntlProviderShell>
+        </Suspense>
       </body>
     </html>
   );

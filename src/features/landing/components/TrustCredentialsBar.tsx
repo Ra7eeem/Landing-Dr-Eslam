@@ -2,9 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Award, CheckCircle2, ShieldCheck, Verified } from "lucide-react";
-import { TRUST_STATS, VERIFICATION_BADGES } from "@/data/dr-eslam-data";
-import { useLanguage } from "../context/LanguageContext";
+import { DR_ESLAM_CONTACT } from "@/data/dr-eslam-data";
 import { cn } from "@/shared/lib/utils";
 
 function AnimatedNumber({
@@ -21,7 +21,7 @@ function AnimatedNumber({
   useEffect(() => {
     if (!inView) return;
     let startTime: number | null = null;
-    const duration = 1200;
+    const duration = 1150;
 
     const step = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
@@ -45,7 +45,67 @@ function AnimatedNumber({
 }
 
 export function TrustCredentialsBar() {
-  const { t } = useLanguage();
+  const t = useTranslations("Trust");
+
+  const stats = [
+    {
+      value: 13,
+      suffix: "+",
+      label: t("stats.s1.label"),
+      sublabel: t("stats.s1.sublabel"),
+    },
+    {
+      value: 5300,
+      suffix: "+",
+      label: t("stats.s2.label"),
+      sublabel: t("stats.s2.sublabel"),
+    },
+    {
+      value: 28,
+      suffix: "+",
+      label: t("stats.s3.label"),
+      sublabel: t("stats.s3.sublabel"),
+    },
+    {
+      value: 4,
+      suffix: "",
+      label: t("stats.s4.label"),
+      sublabel: t("stats.s4.sublabel"),
+    },
+  ];
+
+  const badges = [
+    {
+      id: "scfhs",
+      tone: "emerald" as const,
+      Icon: ShieldCheck,
+      status: t("badges.scfhs.status"),
+      authority: t("badges.scfhs.authority"),
+      rank: t("badges.scfhs.rank"),
+      specialty: t("badges.scfhs.specialty"),
+      code: undefined,
+    },
+    {
+      id: "dataflow",
+      tone: "navy" as const,
+      Icon: Verified,
+      status: t("badges.dataflow.status"),
+      authority: t("badges.dataflow.authority"),
+      rank: t("badges.dataflow.rank"),
+      specialty: t("badges.dataflow.specialty"),
+      code: `ID: ${DR_ESLAM_CONTACT.dataflowId}`,
+    },
+    {
+      id: "egypt",
+      tone: "gold" as const,
+      Icon: Award,
+      status: t("badges.egypt.status"),
+      authority: t("badges.egypt.authority"),
+      rank: t("badges.egypt.rank"),
+      specialty: t("badges.egypt.specialty"),
+      code: undefined,
+    },
+  ];
 
   return (
     <section
@@ -53,45 +113,37 @@ export function TrustCredentialsBar() {
       className="relative z-20 -mt-8 sm:-mt-12 pb-12 sm:pb-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Animated Metrics Card */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5 }}
-          className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-[0_20px_50px_rgba(7,25,50,0.09)]"
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45 }}
+          className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-[0_20px_50px_rgba(10,22,78,0.09)]"
         >
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {TRUST_STATS.map((stat, idx) => (
+          {/* 4 Animated Metric Counters */}
+          <div className="grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-4">
+            {stats.map((stat, idx) => (
               <div
                 key={idx}
-                className={cn(
-                  "flex flex-col justify-center rounded-2xl bg-slate-50/80 p-4 sm:p-5 text-center border border-slate-100 transition-all duration-300 hover:border-[#0D9488]/30 hover:bg-teal-50/30"
-                )}
+                className="flex flex-col justify-center rounded-2xl border border-slate-100 bg-slate-50/80 p-4 sm:p-5 text-center transition-all duration-300 hover:border-[#1D4ED8]/30 hover:bg-blue-50/30"
               >
-                <p className="text-3xl sm:text-4xl font-black tracking-tight text-[#071932]">
+                <p className="text-3xl sm:text-4xl font-black tracking-tight text-[#0A164E]">
                   <AnimatedNumber target={stat.value} suffix={stat.suffix} />
                 </p>
-                <p className="mt-1.5 text-xs sm:text-sm font-extrabold text-[#0D9488]">
-                  {t(stat.label)}
+                <p className="mt-1.5 text-xs sm:text-sm font-extrabold text-[#1D4ED8]">
+                  {stat.label}
                 </p>
                 <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500">
-                  {t(stat.sublabel)}
+                  {stat.sublabel}
                 </p>
               </div>
             ))}
           </div>
 
-          {/* 3 Official Verification Seals (SCFHS + DataFlow + Egyptian MOH/Syndicate/Fellowship) */}
+          {/* 3 Official Accreditation Seals */}
           <div className="mt-6 grid gap-3.5 lg:grid-cols-3">
-            {VERIFICATION_BADGES.map((badge, idx) => {
-              const Icon =
-                badge.tone === "emerald"
-                  ? ShieldCheck
-                  : badge.tone === "navy"
-                  ? Verified
-                  : Award;
-
+            {badges.map((badge, idx) => {
+              const Icon = badge.Icon;
               return (
                 <motion.div
                   key={badge.id}
@@ -104,7 +156,7 @@ export function TrustCredentialsBar() {
                     badge.tone === "emerald" &&
                       "border-emerald-200/90 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/50",
                     badge.tone === "navy" &&
-                      "border-blue-200/90 bg-gradient-to-br from-slate-50 via-white to-blue-50/50",
+                      "border-blue-200/90 bg-gradient-to-br from-blue-50/70 via-white to-slate-50",
                     badge.tone === "gold" &&
                       "border-amber-200/90 bg-gradient-to-br from-amber-50/80 via-white to-orange-50/30"
                   )}
@@ -115,9 +167,9 @@ export function TrustCredentialsBar() {
                         "flex size-11 shrink-0 items-center justify-center rounded-2xl shadow-sm",
                         badge.tone === "emerald" &&
                           "bg-emerald-600 text-white",
-                        badge.tone === "navy" && "bg-[#0B2545] text-white",
+                        badge.tone === "navy" && "bg-[#0A164E] text-white",
                         badge.tone === "gold" &&
-                          "bg-gradient-to-br from-[#C89D54] to-[#B08338] text-white"
+                          "bg-[#F5B800] text-[#0A164E]"
                       )}
                     >
                       <Icon className="size-5" />
@@ -130,13 +182,13 @@ export function TrustCredentialsBar() {
                             badge.tone === "emerald" &&
                               "bg-emerald-600/12 text-emerald-800",
                             badge.tone === "navy" &&
-                              "bg-[#0B2545]/10 text-[#0B2545]",
+                              "bg-[#1D4ED8]/10 text-[#0A164E]",
                             badge.tone === "gold" &&
-                              "bg-amber-500/15 text-amber-900"
+                              "bg-amber-500/20 text-amber-950"
                           )}
                         >
                           <CheckCircle2 className="size-3" />
-                          {t(badge.status)}
+                          {badge.status}
                         </span>
                         {badge.code && (
                           <span
@@ -147,14 +199,14 @@ export function TrustCredentialsBar() {
                           </span>
                         )}
                       </div>
-                      <h3 className="mt-1.5 text-sm font-extrabold text-[#071932]">
-                        {t(badge.authority)}
+                      <h3 className="mt-1.5 text-sm font-extrabold text-[#0A164E]">
+                        {badge.authority}
                       </h3>
-                      <p className="mt-0.5 text-xs font-bold text-[#0D9488]">
-                        {t(badge.rank)}
+                      <p className="mt-0.5 text-xs font-bold text-[#1D4ED8]">
+                        {badge.rank}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600">
-                        {t(badge.specialty)}
+                        {badge.specialty}
                       </p>
                     </div>
                   </div>

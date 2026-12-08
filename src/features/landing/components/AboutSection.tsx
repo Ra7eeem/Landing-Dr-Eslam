@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import {
   Award,
   BriefcaseMedical,
@@ -17,160 +19,183 @@ import {
   UserCheck,
 } from "lucide-react";
 import { toast } from "sonner";
-import {
-  DR_ESLAM_CONTACT,
-  EDUCATION_AND_LICENSES,
-} from "@/data/dr-eslam-data";
-import { useLanguage } from "../context/LanguageContext";
+import { DR_ESLAM_CONTACT } from "@/data/dr-eslam-data";
 
 export function AboutSection() {
-  const { lang, t } = useLanguage();
+  const t = useTranslations("About");
+
+  const strengths = [
+    t("strengths.k1"),
+    t("strengths.k2"),
+    t("strengths.k3"),
+    t("strengths.k4"),
+    t("strengths.k5"),
+    t("strengths.k6"),
+    t("strengths.k7"),
+  ];
+
+  const currentPositions = [
+    { role: t("positions.p1.role"), place: t("positions.p1.place") },
+    { role: t("positions.p2.role"), place: t("positions.p2.place") },
+    { role: t("positions.p3.role"), place: t("positions.p3.place") },
+    { role: t("positions.p4.role"), place: t("positions.p4.place") },
+  ];
+
+  const educationList = [
+    {
+      date: t("edu1.date"),
+      honor: t("edu1.honor"),
+      degree: t("edu1.degree"),
+      institution: t("edu1.institution"),
+    },
+    {
+      date: t("edu2.date"),
+      honor: t("edu2.honor"),
+      degree: t("edu2.degree"),
+      institution: t("edu2.institution"),
+    },
+  ];
+
+  const licensesList = [
+    { label: t("licenses.l1"), number: `No. ${DR_ESLAM_CONTACT.mohLicense}` },
+    {
+      label: t("licenses.l2"),
+      number: `No. ${DR_ESLAM_CONTACT.syndicateMembership}`,
+    },
+    {
+      label: t("licenses.l3"),
+      number: `No. ${DR_ESLAM_CONTACT.consultantRegNo}`,
+    },
+    {
+      label: t("licenses.l4"),
+      number: `Trainer #${DR_ESLAM_CONTACT.fellowshipTrainerNo}`,
+    },
+    { label: t("licenses.l5"), number: "VALID & ACTIVE" },
+    {
+      label: t("licenses.l6"),
+      number: `ID: ${DR_ESLAM_CONTACT.dataflowId}`,
+    },
+  ];
 
   const copyCredential = (label: string, value: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(value);
-      toast.success(
-        lang === "ar"
-          ? `تم نسخ ${label}: ${value}`
-          : `Copied ${label}: ${value}`
-      );
+      toast.success(t("copiedToast", { label, value }));
     }
   };
 
   return (
     <section id="about" className="py-14 sm:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.45 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0D9488]/25 bg-teal-50 px-4 py-1 text-xs sm:text-sm font-bold text-[#0F766E]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1D4ED8]/20 bg-blue-50 px-4 py-1 text-xs sm:text-sm font-bold text-[#1D4ED8]">
             <UserCheck className="size-4" />
-            <span>
-              {lang === "ar"
-                ? "السيرة العلمية والقيادية الموثقة"
-                : "Verified Biography & Academic Credentials"}
-            </span>
+            <span>{t("kicker")}</span>
           </span>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#071932]">
-            {lang === "ar"
-              ? "عن د. إسلام عبد الله محمد كريمة"
-              : "About Dr. Eslam Abdallah Mohammed Karima"}
+          <h2 className="mt-3 text-2xl sm:text-4xl font-black tracking-tight text-[#0A164E]">
+            {t("title")}
           </h2>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
-            {lang === "ar"
-              ? "مسيرة تمتد لأكثر من 13 عاماً تجمع بين الدقة الجراحية بالمناظير والميكروسكوب، القيادة الطبية، رئاسة البحث الإكلينيكي، وتدريب أجيال من أطباء الزمالة المصرية."
-              : "Over 13 years uniting high-precision endoscopic & microsurgical mastery, hospital department leadership, clinical research direction, and official fellowship training."}
+            {t("subtitle")}
           </p>
         </motion.div>
 
-        {/* Main Grid: Philosophy + Current Positions (Col 1) & Education + Licenses (Col 2) */}
         <div className="mt-10 sm:mt-14 grid gap-6 lg:grid-cols-12">
-          {/* Left 7 Cols: Medical Philosophy, Current Positions & Key Strengths */}
+          {/* Column 1 (7 Cols): Medical Philosophy, Current Positions & Personal Profile */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Medical Philosophy Card */}
+            {/* Medical Philosophy & 7 Key Strengths */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
-              className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm"
+              className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm"
             >
-              <div className="flex items-center gap-3">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#071932] to-[#0D9488] text-white">
+              <div className="flex items-center gap-3.5">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0A164E] to-[#1D4ED8] text-white">
                   <HeartHandshake className="size-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#071932]">
-                    {lang === "ar"
-                      ? "الرؤية الطبية وفلسفة رعاية المرضى"
-                      : "Clinical Philosophy & Patient Care"}
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0A164E]">
+                    {t("philosophyTitle")}
                   </h3>
-                  <p className="text-xs sm:text-sm font-medium text-[#0D9488]">
-                    {lang === "ar"
-                      ? "تشخيص دقيق • تدخل جراحي لطيف • متابعة أمينة"
-                      : "Evidence-Based Diagnosis • Minimally Invasive Surgery"}
+                  <p className="text-xs sm:text-sm font-bold text-[#1D4ED8]">
+                    {t("philosophySubtitle")}
                   </p>
                 </div>
               </div>
 
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
-                {lang === "ar"
-                  ? "يؤمن د. إسلام كريمة بأن نجاح العلاج يبدأ بالاستماع الواعي لشكوى المريض والتشخيص الدقيق بالمناظير الحديثة قبل اتخاذ أي قرار جراحي. وعند الحاجة للتدخل الجراحي، يتم الاعتماد على أحدث تقنيات المناظير الضوئية والميكروسكوب الجراحي وتقنية الكوبليشن (البلازما الباردة) لتحقيق أعلى نسب الشفاء بأقل ألم وأسرع فترة تعافٍ."
-                  : "Dr. Eslam Karima believes exceptional ENT care starts with attentive listening and high-definition endoscopic diagnosis before recommending any surgical step. When surgery is indicated, minimally invasive endoscopic, microscopic, and low-temperature Coblation techniques ensure maximum precision, minimal discomfort, and rapid recovery."}
+                {t("philosophyBody")}
               </p>
 
-              {/* 7 Key Strengths Pills */}
               <div className="mt-5 pt-5 border-t border-slate-100">
                 <p className="mb-3 text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                  {lang === "ar"
-                    ? "نقاط التميز الإكلينيكي والجراحي (Key Strengths)"
-                    : "Core Clinical & Leadership Strengths"}
+                  {t("strengthsHeading")}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {EDUCATION_AND_LICENSES.keyStrengths.map((item, i) => (
+                  {strengths.map((item, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200/70 bg-teal-50/60 px-3 py-1.5 text-xs font-bold text-[#071932]"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200/70 bg-blue-50/50 px-3 py-1.5 text-xs font-bold text-[#0A164E]"
                     >
-                      <Check className="size-3.5 text-[#0D9488] shrink-0" />
-                      {t(item)}
+                      <Check className="size-3.5 text-[#1D4ED8] shrink-0" />
+                      {item}
                     </span>
                   ))}
                 </div>
               </div>
             </motion.div>
 
-            {/* 4 Current Leadership Positions */}
+            {/* 4 Current Positions */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.08 }}
+              transition={{ duration: 0.45, delay: 0.06 }}
               className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-11 items-center justify-center rounded-2xl bg-[#071932] text-[#E5BE77]">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#0A164E] text-[#F5B800]">
                     <BriefcaseMedical className="size-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#071932]">
-                      {lang === "ar"
-                        ? "المناصب القيادية والاستشارية الحالية"
-                        : "Current Leadership & Consultant Positions"}
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0A164E]">
+                      {t("positionsTitle")}
                     </h3>
                     <p className="text-xs text-slate-500">
-                      {lang === "ar"
-                        ? "المهام الرسمية الحالية بوزارة الصحة والتأمين الصحي والزمالة"
-                        : "Active Clinical, Academic & Research Appointments"}
+                      {t("positionsSubtitle")}
                     </p>
                   </div>
                 </div>
                 <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
                   <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  {lang === "ar" ? "حالياً" : "Active"}
+                  {t("activeBadge")}
                 </span>
               </div>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                {EDUCATION_AND_LICENSES.currentPositions.map((pos, idx) => (
+                {currentPositions.map((pos, idx) => (
                   <div
                     key={idx}
-                    className="group rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition-all duration-200 hover:border-[#0D9488]/40 hover:bg-white hover:shadow-sm"
+                    className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition-all duration-200 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-sm"
                   >
                     <div className="flex items-start gap-2.5">
-                      <Building2 className="mt-0.5 size-4 text-[#0D9488] shrink-0" />
+                      <Building2 className="mt-0.5 size-4 text-[#1D4ED8] shrink-0" />
                       <div>
-                        <h4 className="text-sm font-extrabold text-[#071932]">
-                          {t(pos.role)}
+                        <h4 className="text-sm font-extrabold text-[#0A164E]">
+                          {pos.role}
                         </h4>
                         <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                          {t(pos.place)}
+                          {pos.place}
                         </p>
                       </div>
                     </div>
@@ -179,154 +204,176 @@ export function AboutSection() {
               </div>
             </motion.div>
 
-            {/* Personal Profile Card (100% CV Personal Details) */}
+            {/* Personal Information, Languages & Scientific Memberships */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.12 }}
-              className="rounded-3xl border border-slate-200/80 bg-gradient-to-r from-[#071932] to-[#0E2D56] p-6 text-white shadow-md"
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="rounded-3xl border border-slate-200/80 bg-gradient-to-r from-[#0A164E] to-[#13297A] p-6 text-white shadow-md"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
-                <h3 className="text-sm sm:text-base font-extrabold text-[#F3D49B]">
-                  {lang === "ar"
-                    ? "البيانات الشخصية واللغات والعضويات العلمية"
-                    : "Personal Information, Languages & Scientific Memberships"}
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/12">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#F5B800]">
+                  {t("personalTitle")}
                 </h3>
-                <span className="text-xs font-medium text-slate-300" dir="ltr">
+                <span
+                  className="rounded-lg bg-white/10 px-2.5 py-0.5 text-xs font-mono font-semibold text-slate-200"
+                  dir="ltr"
+                >
                   DOB: {DR_ESLAM_CONTACT.dob}
                 </span>
               </div>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2 text-xs sm:text-sm">
                 <div className="flex items-center gap-2.5 text-slate-200">
-                  <MapPin className="size-4 text-[#2DD4BF] shrink-0" />
+                  <MapPin className="size-4 text-[#F5B800] shrink-0" />
                   <span>
-                    <strong className="text-white">
-                      {lang === "ar" ? "الإقامة: " : "Location: "}
-                    </strong>
-                    {t(DR_ESLAM_CONTACT.city)} (
-                    {t(DR_ESLAM_CONTACT.nationality)} •{" "}
-                    {t(DR_ESLAM_CONTACT.maritalStatus)})
+                    <strong className="text-white">{t("locationLabel")} </strong>
+                    {t("locationValue")}
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5 text-slate-200">
-                  <Languages className="size-4 text-[#E5BE77] shrink-0" />
-                  <span>{t(DR_ESLAM_CONTACT.languages)}</span>
+                  <Languages className="size-4 text-[#38BDF8] shrink-0" />
+                  <span>{t("languagesValue")}</span>
                 </div>
               </div>
 
-              <div className="mt-3.5 flex flex-wrap gap-2">
-                {EDUCATION_AND_LICENSES.memberships.map((mem, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white"
-                  >
-                    <Sparkles className="size-3 text-[#E5BE77]" />
-                    {t(mem)}
-                  </span>
-                ))}
+              <div className="mt-4 flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
+                  <Sparkles className="size-3 text-[#F5B800]" />
+                  {t("membership1")}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
+                  <Sparkles className="size-3 text-[#F5B800]" />
+                  {t("membership2")}
+                </span>
               </div>
             </motion.div>
           </div>
 
-          {/* Right 5 Cols: Academic Degrees & Official Licenses Vault */}
+          {/* Column 2 (5 Cols): Framed CV Studio Portrait + Education + Official Licenses Vault */}
           <div className="lg:col-span-5 space-y-6">
-            {/* Academic Qualifications */}
+            {/* Offset Blue & Gold Studio Portrait Card (inspired by original clinic design) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45 }}
+              className="relative mx-auto max-w-[320px] sm:max-w-[350px] pt-2 pb-2"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute top-0 -start-2.5 size-24 rounded-3xl bg-[#1D4ED8]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute bottom-0 -end-2.5 size-28 rounded-3xl bg-[#F5B800]"
+              />
+              <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-2.5 shadow-lg">
+                <div className="relative aspect-[5/6] w-full overflow-hidden rounded-2xl bg-white">
+                  <Image
+                    src="/images/dr-eslam-portrait.png"
+                    alt={t("portraitCaption")}
+                    fill
+                    sizes="(max-width: 640px) 300px, 350px"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A164E]/92 via-[#0A164E]/45 to-transparent pt-10 pb-3 px-3.5">
+                    <p className="text-xs font-bold text-[#FDE08D] text-center">
+                      {t("portraitCaption")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Academic Degrees */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: 0.06 }}
-              className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-sm"
+              className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm"
             >
               <div className="flex items-center gap-3">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-amber-500/15 text-[#B48232]">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#F5B800]/20 text-[#9A6F04]">
                   <GraduationCap className="size-6" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-extrabold text-[#071932]">
-                    {lang === "ar"
-                      ? "المؤهلات العلمية والأكاديمية"
-                      : "Academic Education & Degrees"}
+                  <h3 className="text-lg font-extrabold text-[#0A164E]">
+                    {t("educationTitle")}
                   </h3>
                   <p className="text-xs text-slate-500">
-                    {lang === "ar"
-                      ? "جامعة القاهرة والزمالة المصرية"
-                      : "Cairo University & Egyptian Fellowship"}
+                    {t("educationSubtitle")}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 space-y-4">
-                {EDUCATION_AND_LICENSES.education.map((edu, idx) => (
+              <div className="mt-4 space-y-3.5">
+                {educationList.map((edu, idx) => (
                   <div
                     key={idx}
-                    className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-amber-50/30 p-4"
+                    className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-amber-50/30 p-4"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#071932] px-2.5 py-0.5 text-[11px] font-bold text-[#F3D49B]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#0A164E] px-2.5 py-0.5 text-[11px] font-bold text-[#F5B800]">
                         <Award className="size-3" />
-                        {t(edu.date)}
+                        {edu.date}
                       </span>
-                      <span className="rounded-full bg-teal-50 border border-teal-200/70 px-2.5 py-0.5 text-[11px] font-bold text-[#0F766E]">
-                        {t(edu.honor)}
+                      <span className="rounded-full bg-blue-50 border border-blue-200/70 px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                        {edu.honor}
                       </span>
                     </div>
-                    <h4 className="mt-2.5 text-sm sm:text-base font-extrabold text-[#071932] leading-snug">
-                      {t(edu.degree)}
+                    <h4 className="mt-2.5 text-sm sm:text-base font-extrabold text-[#0A164E] leading-snug">
+                      {edu.degree}
                     </h4>
-                    <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">
-                      {t(edu.institution)}
+                    <p className="mt-1 text-xs font-medium text-slate-600">
+                      {edu.institution}
                     </p>
                   </div>
                 ))}
               </div>
             </motion.div>
 
-            {/* Official Licenses & Registrations Vault (Interactive Copy) */}
+            {/* Official Licenses & Registrations Vault */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.12 }}
-              className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-sm"
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm"
             >
               <div className="flex items-center gap-3">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-teal-500/12 text-[#0D9488]">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-blue-500/12 text-[#1D4ED8]">
                   <FileBadge2 className="size-6" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-extrabold text-[#071932]">
-                    {lang === "ar"
-                      ? "التراخيص وأرقام القيد الرسمية"
-                      : "Official Licenses & Registrations"}
+                  <h3 className="text-lg font-extrabold text-[#0A164E]">
+                    {t("licensesTitle")}
                   </h3>
                   <p className="text-xs text-slate-500">
-                    {lang === "ar"
-                      ? "اضغط على أي رقم لنسخه للتحقق الرسمي"
-                      : "Tap any registration ID to copy"}
+                    {t("licensesSubtitle")}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 space-y-2.5">
-                {EDUCATION_AND_LICENSES.licenses.map((lic, idx) => (
+              <div className="mt-4 space-y-2">
+                {licensesList.map((lic, idx) => (
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => copyCredential(t(lic.label), lic.number)}
-                    className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 px-3.5 py-3 text-start transition-all hover:border-[#0D9488]/40 hover:bg-teal-50/40 cursor-pointer active:scale-[0.99]"
+                    onClick={() => copyCredential(lic.label, lic.number)}
+                    className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 px-3.5 py-2.5 text-start transition-all hover:border-[#1D4ED8]/40 hover:bg-blue-50/40 cursor-pointer active:scale-[0.99]"
                   >
-                    <span className="text-xs sm:text-sm font-bold text-slate-700 group-hover:text-[#071932]">
-                      {t(lic.label)}
+                    <span className="text-xs sm:text-sm font-bold text-slate-700 group-hover:text-[#0A164E]">
+                      {lic.label}
                     </span>
                     <span
                       dir="ltr"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white border border-slate-200/90 px-2.5 py-1 font-mono text-xs font-extrabold text-[#071932] shadow-2xs group-hover:border-[#0D9488]"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1 font-mono text-xs font-extrabold text-[#0A164E] group-hover:border-[#1D4ED8]"
                     >
                       {lic.number}
-                      <Copy className="size-3 text-slate-400 group-hover:text-[#0D9488]" />
+                      <Copy className="size-3 text-slate-400 group-hover:text-[#1D4ED8]" />
                     </span>
                   </button>
                 ))}
