@@ -3,17 +3,12 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import {
-  BadgeCheck,
-  ChevronLeft,
-  ChevronRight,
-  MessageSquareQuote,
-  Star,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLandingContext } from "../context/BookingAndTransitionContext";
 import { cn } from "@/shared/lib/utils";
 
 const REVIEW_KEYS = ["r1", "r2", "r3", "r4"] as const;
+const CALM_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function TestimonialsSection() {
   const t = useTranslations("Reviews");
@@ -32,178 +27,166 @@ export function TestimonialsSection() {
   return (
     <section
       id="reviews"
-      className="py-16 sm:py-24 bg-gradient-to-b from-slate-50 via-white to-slate-50/80 overflow-hidden"
+      className="border-t border-slate-200/80 bg-[#FAFAFA] py-20 lg:py-32 dark:border-slate-800/80 dark:bg-[#090D16] overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-8 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="mx-auto max-w-3xl text-center"
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45, ease: CALM_EASE }}
+          className="max-w-3xl"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1D4ED8]/20 bg-blue-50 px-4 py-1 text-xs sm:text-sm font-bold text-[#1D4ED8]">
-            <MessageSquareQuote className="size-4" />
-            <span>{t("kicker")}</span>
-          </span>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-black tracking-tight text-[#0A164E]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F766E] dark:text-[#2DD4BF]">
+            {t("kicker")}
+          </p>
+          <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
             {t("title")}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
             {t("subtitle")}
           </p>
         </motion.div>
 
-        {/* Mobile Touch-Swipeable Carousel (< 1024px) */}
-        <div className="mt-10 lg:hidden">
-          <div className="relative mx-auto max-w-xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeKey}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.18}
-                onDragEnd={(_, info) => {
-                  const threshold = 45;
-                  if (info.offset.x < -threshold) {
-                    if (isRTL) {
-                      prevSlide();
-                    } else {
-                      nextSlide();
-                    }
-                  } else if (info.offset.x > threshold) {
-                    if (isRTL) {
-                      nextSlide();
-                    } else {
-                      prevSlide();
-                    }
+        {/* Mobile Swipeable Editorial Quote (< 1024px) */}
+        <div className="mt-12 lg:hidden">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeKey}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.16}
+              onDragEnd={(_, info) => {
+                const threshold = 45;
+                if (info.offset.x < -threshold) {
+                  if (isRTL) {
+                    prevSlide();
+                  } else {
+                    nextSlide();
                   }
-                }}
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25 }}
-                className="cursor-grab active:cursor-grabbing rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-lg shadow-[#0A164E]/[0.06]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1 text-[#F5B800]">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="size-4 fill-current" />
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
-                    <BadgeCheck className="size-3.5" />
-                    {t(`items.${activeKey}.verified`)}
-                  </span>
+                } else if (info.offset.x > threshold) {
+                  if (isRTL) {
+                    nextSlide();
+                  } else {
+                    prevSlide();
+                  }
+                }
+              }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: CALM_EASE }}
+              className="cursor-grab active:cursor-grabbing rounded-2xl border border-slate-200/90 bg-white p-7 dark:border-slate-800 dark:bg-[#111827]"
+            >
+              <p className="text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF]">
+                {t(`items.${activeKey}.verified`)}
+              </p>
+
+              <blockquote className="mt-4 text-base leading-[1.8] text-[#0F172A] dark:text-slate-100">
+                &ldquo;{t(`items.${activeKey}.quote`)}&rdquo;
+              </blockquote>
+
+              <div className="mt-6 border-t border-slate-200/80 pt-4 dark:border-slate-800/80 flex items-baseline justify-between gap-4">
+                <div>
+                  <p className="text-sm font-semibold text-[#0F172A] dark:text-white">
+                    {t(`items.${activeKey}.name`)}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    {t(`items.${activeKey}.procedure`)}
+                  </p>
                 </div>
-
-                <blockquote className="mt-4 text-sm sm:text-base leading-relaxed font-medium text-slate-700">
-                  &ldquo;{t(`items.${activeKey}.quote`)}&rdquo;
-                </blockquote>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-extrabold text-[#0A164E]">
-                      {t(`items.${activeKey}.name`)}
-                    </p>
-                    <p className="text-xs font-bold text-[#1D4ED8]">
-                      {t(`items.${activeKey}.procedure`)}
-                    </p>
-                  </div>
-                  <span className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                    {t(`items.${activeKey}.location`)}
-                  </span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Mobile Carousel Controls */}
-            <div className="mt-5 flex items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={prevSlide}
-                aria-label={t("prevAria")}
-                className="flex size-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0A164E] shadow-2xs active:scale-95 cursor-pointer"
-              >
-                {isRTL ? (
-                  <ChevronRight className="size-5" />
-                ) : (
-                  <ChevronLeft className="size-5" />
-                )}
-              </button>
-
-              <div className="flex items-center gap-2">
-                {REVIEW_KEYS.map((rk, idx) => (
-                  <button
-                    key={rk}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`Slide ${idx + 1}`}
-                    className={cn(
-                      "h-2.5 rounded-full transition-all duration-300 cursor-pointer",
-                      idx === activeIndex
-                        ? "w-8 bg-[#1D4ED8]"
-                        : "w-2.5 bg-slate-300 hover:bg-slate-400"
-                    )}
-                  />
-                ))}
+                <span className="text-xs text-slate-400 dark:text-slate-500">
+                  {t(`items.${activeKey}.location`)}
+                </span>
               </div>
+            </motion.div>
+          </AnimatePresence>
 
-              <button
-                type="button"
-                onClick={nextSlide}
-                aria-label={t("nextAria")}
-                className="flex size-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0A164E] shadow-2xs active:scale-95 cursor-pointer"
-              >
-                {isRTL ? (
-                  <ChevronLeft className="size-5" />
-                ) : (
-                  <ChevronRight className="size-5" />
-                )}
-              </button>
+          <div className="mt-5 flex items-center justify-between">
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label={t("prevAria")}
+              className="flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200 cursor-pointer"
+            >
+              {isRTL ? (
+                <ChevronRight className="size-4" />
+              ) : (
+                <ChevronLeft className="size-4" />
+              )}
+            </button>
+
+            <div className="flex items-center gap-2">
+              {REVIEW_KEYS.map((rk, idx) => (
+                <button
+                  key={rk}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Slide ${idx + 1}`}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-200 cursor-pointer",
+                    idx === activeIndex
+                      ? "w-7 bg-[#0F766E] dark:bg-[#2DD4BF]"
+                      : "w-2 bg-slate-300 dark:bg-slate-700"
+                  )}
+                />
+              ))}
             </div>
+
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label={t("nextAria")}
+              className="flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200 cursor-pointer"
+            >
+              {isRTL ? (
+                <ChevronLeft className="size-4" />
+              ) : (
+                <ChevronRight className="size-4" />
+              )}
+            </button>
           </div>
         </div>
 
-        {/* Desktop 4-Card Luxury Grid (>= 1024px) */}
-        <div className="hidden lg:grid mt-12 grid-cols-2 gap-6">
+        {/* Desktop 2x2 Architectural Hairline Quote Grid (>= 1024px) */}
+        <div className="hidden lg:grid mt-14 grid-cols-2 border-t border-slate-200/80 dark:border-slate-800/80">
           {REVIEW_KEYS.map((rk, idx) => (
             <motion.div
               key={rk}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.07 }}
-              className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#1D4ED8]/40 hover:shadow-lg"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{
+                duration: 0.4,
+                delay: idx * 0.05,
+                ease: CALM_EASE,
+              }}
+              className={cn(
+                "flex flex-col justify-between border-b border-slate-200/80 py-10 dark:border-slate-800/80",
+                idx % 2 === 0
+                  ? "pe-12"
+                  : "border-s border-slate-200/80 ps-12 dark:border-slate-800/80"
+              )}
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1 text-[#F5B800]">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="size-4 fill-current" />
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-xs font-bold text-emerald-700">
-                    <BadgeCheck className="size-3.5" />
-                    {t(`items.${rk}.verified`)}
-                  </span>
-                </div>
-
-                <blockquote className="mt-4 text-base leading-relaxed font-medium text-slate-700">
+                <p className="text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF]">
+                  {t(`items.${rk}.verified`)}
+                </p>
+                <blockquote className="mt-4 text-base leading-[1.85] text-[#0F172A] dark:text-slate-100">
                   &ldquo;{t(`items.${rk}.quote`)}&rdquo;
                 </blockquote>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div className="mt-8 flex items-baseline justify-between gap-4">
                 <div>
-                  <p className="text-sm font-extrabold text-[#0A164E]">
+                  <p className="text-sm font-semibold text-[#0F172A] dark:text-white">
                     {t(`items.${rk}.name`)}
                   </p>
-                  <p className="mt-0.5 text-xs font-bold text-[#1D4ED8]">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     {t(`items.${rk}.procedure`)}
                   </p>
                 </div>
-                <span className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                <span className="text-xs text-slate-400 dark:text-slate-500">
                   {t(`items.${rk}.location`)}
                 </span>
               </div>

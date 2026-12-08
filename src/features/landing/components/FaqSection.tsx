@@ -3,92 +3,84 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { ChevronDown, HelpCircle } from "lucide-react";
-import { cn } from "@/shared/lib/utils";
+import { Minus, Plus } from "lucide-react";
 
 const FAQ_KEYS = ["q1", "q2", "q3", "q4", "q5"] as const;
+const CALM_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function FaqSection() {
   const t = useTranslations("Faq");
   const [openKey, setOpenKey] = useState<string>("q1");
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-white">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="text-center"
-        >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1D4ED8]/20 bg-blue-50 px-4 py-1 text-xs sm:text-sm font-bold text-[#1D4ED8]">
-            <HelpCircle className="size-4" />
-            <span>{t("kicker")}</span>
-          </span>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-black tracking-tight text-[#0A164E]">
-            {t("title")}
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600">
-            {t("subtitle")}
-          </p>
-        </motion.div>
+    <section
+      id="faq"
+      className="border-t border-slate-200/80 bg-[#FAFAFA] py-20 lg:py-32 dark:border-slate-800/80 dark:bg-[#090D16]"
+    >
+      <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-8 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Editorial Intro Column (4 Cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, ease: CALM_EASE }}
+            className="lg:col-span-4"
+          >
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#0F766E] dark:text-[#2DD4BF]">
+              {t("kicker")}
+            </p>
+            <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+              {t("title")}
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {t("subtitle")}
+            </p>
+          </motion.div>
 
-        <div className="mt-10 space-y-3.5">
-          {FAQ_KEYS.map((fk, idx) => {
-            const isOpen = openKey === fk;
-            return (
-              <motion.div
-                key={fk}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className={cn(
-                  "overflow-hidden rounded-3xl border transition-all duration-200",
-                  isOpen
-                    ? "border-[#1D4ED8]/45 bg-blue-50/25 shadow-sm"
-                    : "border-slate-200/90 bg-slate-50/50 hover:bg-white"
-                )}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenKey(isOpen ? "" : fk)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-start cursor-pointer"
-                >
-                  <span className="text-sm sm:text-base font-extrabold text-[#0A164E] leading-snug">
-                    {t(`items.${fk}.q`)}
-                  </span>
-                  <span
-                    className={cn(
-                      "flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-200",
-                      isOpen
-                        ? "bg-[#1D4ED8] text-white rotate-180"
-                        : "bg-white border border-slate-200 text-[#0A164E]"
-                    )}
+          {/* Hairline-Divided Minimal Accordion (8 Cols) */}
+          <div className="lg:col-span-8 divide-y divide-slate-200/80 border-y border-slate-200/80 dark:divide-slate-800/80 dark:border-slate-800/80">
+            {FAQ_KEYS.map((fk) => {
+              const isOpen = openKey === fk;
+              return (
+                <div key={fk}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenKey(isOpen ? "" : fk)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-6 py-5 sm:py-6 text-start cursor-pointer group"
                   >
-                    <ChevronDown className="size-4" />
-                  </span>
-                </button>
+                    <span className="text-sm sm:text-base font-semibold text-[#0F172A] transition-colors group-hover:text-[#0F766E] dark:text-slate-100 dark:group-hover:text-[#2DD4BF]">
+                      {t(`items.${fk}.q`)}
+                    </span>
+                    <span className="shrink-0 text-slate-400 transition-colors group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF]">
+                      {isOpen ? (
+                        <Minus className="size-4" />
+                      ) : (
+                        <Plus className="size-4" />
+                      )}
+                    </span>
+                  </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 text-xs sm:text-sm leading-relaxed text-slate-600">
-                        {t(`items.${fk}.a`)}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22, ease: CALM_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pb-6 pe-8 text-xs sm:text-sm leading-[1.8] text-slate-600 dark:text-slate-300">
+                          {t(`items.${fk}.a`)}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -4,15 +4,12 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import {
-  Building2,
-  CalendarCheck,
+  ArrowUpRight,
   Clock,
-  ExternalLink,
   Mail,
   MapPin,
   MessageCircle,
   PhoneCall,
-  Stethoscope,
 } from "lucide-react";
 import { toast } from "sonner";
 import { DR_ESLAM_CONTACT } from "@/data/dr-eslam-data";
@@ -22,22 +19,12 @@ import { useLandingContext } from "../context/BookingAndTransitionContext";
 import { cn } from "@/shared/lib/utils";
 
 const LOCATION_DATA = [
-  {
-    key: "loc1" as const,
-    isPrivate: true,
-    mapQuery: "Kafr+El-Sheikh+Egypt",
-  },
-  {
-    key: "loc2" as const,
-    isPrivate: false,
-    mapQuery: "Kafr+El+Sheikh+General+Hospital",
-  },
-  {
-    key: "loc3" as const,
-    isPrivate: false,
-    mapQuery: "Al+Obour+Hospital+Kafr+El+Sheikh",
-  },
+  { key: "loc1" as const, mapQuery: "Kafr+El-Sheikh+Egypt" },
+  { key: "loc2" as const, mapQuery: "Kafr+El+Sheikh+General+Hospital" },
+  { key: "loc3" as const, mapQuery: "Al+Obour+Hospital+Kafr+El+Sheikh" },
 ];
+
+const CALM_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function BookingAndLocationsSection() {
   const t = useTranslations("Booking");
@@ -103,231 +90,205 @@ export function BookingAndLocationsSection() {
   return (
     <section
       id="booking"
-      className="relative overflow-hidden bg-gradient-to-b from-slate-100/90 via-slate-50 to-white py-16 sm:py-24"
+      className="border-t border-slate-200/80 bg-white py-20 lg:py-32 dark:border-slate-800/80 dark:bg-[#0C121E]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-8 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="mx-auto max-w-3xl text-center"
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45, ease: CALM_EASE }}
+          className="max-w-3xl"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1D4ED8]/20 bg-blue-50 px-4 py-1 text-xs sm:text-sm font-bold text-[#1D4ED8]">
-            <CalendarCheck className="size-4" />
-            <span>{t("kicker")}</span>
-          </span>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-black tracking-tight text-[#0A164E]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F766E] dark:text-[#2DD4BF]">
+            {t("kicker")}
+          </p>
+          <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
             {t("title")}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
             {t("subtitle")}
           </p>
         </motion.div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          {/* Locations + Interactive Google Map + Direct Contact (6 Cols) */}
-          <div className="lg:col-span-6 space-y-5">
-            <h3 className="text-lg font-extrabold text-[#0A164E]">
+        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Practice Locations, Map & Direct Contact (5 Cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.45, ease: CALM_EASE }}
+            className="lg:col-span-5 space-y-6"
+          >
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {t("locationsHeading")}
             </h3>
 
-            <div className="space-y-3">
+            {/* Hairline Location Selector List */}
+            <div className="divide-y divide-slate-200/80 border-y border-slate-200/80 dark:divide-slate-800/80 dark:border-slate-800/80">
               {LOCATION_DATA.map((loc, idx) => {
-                const isSelected = idx === activeLocationIdx;
-                const LocIcon = loc.isPrivate ? Stethoscope : Building2;
-
+                const active = idx === activeLocationIdx;
                 return (
                   <button
                     key={loc.key}
                     type="button"
                     onClick={() => setActiveLocationIdx(idx)}
                     className={cn(
-                      "w-full rounded-3xl border p-5 text-start transition-all duration-200 cursor-pointer",
-                      isSelected
-                        ? "border-[#1D4ED8] bg-white shadow-lg shadow-[#1D4ED8]/10 ring-2 ring-[#1D4ED8]/15"
-                        : "border-slate-200/90 bg-white/75 hover:border-[#1D4ED8]/40 hover:bg-white"
+                      "w-full py-5 text-start transition-colors cursor-pointer",
+                      active ? "opacity-100" : "opacity-65 hover:opacity-95"
                     )}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className={cn(
-                            "flex size-10 shrink-0 items-center justify-center rounded-2xl",
-                            isSelected
-                              ? "bg-[#0A164E] text-[#F5B800]"
-                              : "bg-slate-100 text-[#0A164E]"
-                          )}
-                        >
-                          <LocIcon className="size-5" />
-                        </div>
-                        <h4 className="text-sm sm:text-base font-extrabold text-[#0A164E]">
-                          {t(`locations.${loc.key}.name`)}
-                        </h4>
-                      </div>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h4 className="text-sm sm:text-base font-semibold text-[#0F172A] dark:text-white">
+                        {t(`locations.${loc.key}.name`)}
+                      </h4>
                       <span
                         className={cn(
-                          "rounded-full px-3 py-0.5 text-[11px] font-extrabold",
-                          loc.isPrivate
-                            ? "bg-[#F5B800]/20 text-[#8E6600]"
-                            : "bg-blue-50 text-[#1D4ED8]"
+                          "shrink-0 text-xs font-medium",
+                          active
+                            ? "text-[#0F766E] dark:text-[#2DD4BF]"
+                            : "text-slate-400 dark:text-slate-500"
                         )}
                       >
                         {t(`locations.${loc.key}.badge`)}
                       </span>
                     </div>
 
-                    <p className="mt-2 text-xs font-bold text-[#1D4ED8]">
+                    <p className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-300">
                       {t(`locations.${loc.key}.role`)}
                     </p>
 
-                    <div className="mt-3 space-y-1.5 text-xs text-slate-600">
-                      <div className="flex items-start gap-2">
-                        <MapPin className="mt-0.5 size-3.5 text-[#1D4ED8] shrink-0" />
-                        <span>{t(`locations.${loc.key}.address`)}</span>
+                    {active && (
+                      <div className="mt-3 space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+                        <div className="flex items-start gap-2">
+                          <MapPin className="mt-0.5 size-3.5 shrink-0 text-[#0F766E] dark:text-[#2DD4BF]" />
+                          <span>{t(`locations.${loc.key}.address`)}</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <Clock className="mt-0.5 size-3.5 shrink-0 text-slate-400" />
+                          <span>{t(`locations.${loc.key}.schedule`)}</span>
+                        </div>
                       </div>
-                      <div className="flex items-start gap-2">
-                        <Clock className="mt-0.5 size-3.5 text-[#F5B800] shrink-0" />
-                        <span>{t(`locations.${loc.key}.schedule`)}</span>
-                      </div>
-                    </div>
+                    )}
                   </button>
                 );
               })}
             </div>
 
-            {/* Interactive Google Map Card */}
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-              <div className="relative h-56 sm:h-64 w-full bg-slate-100">
+            {/* Clean Restrained Map Frame */}
+            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-[#FAFAFA] dark:border-slate-800 dark:bg-[#111827]">
+              <div className="relative h-52 w-full bg-slate-100 dark:bg-slate-900">
                 <iframe
                   key={activeLoc.mapQuery}
                   title={t(`locations.${activeLoc.key}.name`)}
                   src={`https://www.google.com/maps?q=${activeLoc.mapQuery}&output=embed`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-full w-full border-0"
+                  className="h-full w-full border-0 dark:opacity-85 dark:contrast-95"
                 />
               </div>
-              <div className="flex items-center justify-between gap-3 px-5 py-3.5 bg-slate-50 border-t border-slate-100">
-                <span className="truncate text-xs font-bold text-[#0A164E]">
+              <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-slate-200/80 dark:border-slate-800/80">
+                <span className="truncate text-xs font-medium text-slate-600 dark:text-slate-300">
                   {t(`locations.${activeLoc.key}.name`)}
                 </span>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${activeLoc.mapQuery}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold text-[#1D4ED8] hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0F766E] hover:underline dark:text-[#2DD4BF]"
                 >
                   <span>{t("openInMaps")}</span>
-                  <ExternalLink className="size-3.5" />
+                  <ArrowUpRight className="size-3.5" />
                 </a>
               </div>
             </div>
 
-            {/* Direct Phone & Email Cards */}
-            <div className="grid gap-3 sm:grid-cols-2">
+            {/* Direct Contact Lines */}
+            <div className="space-y-3 pt-2 text-xs sm:text-sm">
               <a
                 href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
-                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-all hover:border-[#1D4ED8]/40 hover:shadow-sm"
+                className="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-3 text-slate-600 transition-colors hover:text-[#0F172A] dark:border-slate-800/80 dark:text-slate-300 dark:hover:text-white"
               >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#0A164E] text-[#F5B800]">
-                  <PhoneCall className="size-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[11px] font-bold text-slate-500">
-                    {t("directPhoneLabel")}
-                  </p>
-                  <p
-                    dir="ltr"
-                    className="truncate text-sm font-black text-[#0A164E]"
-                  >
-                    {DR_ESLAM_CONTACT.phoneDisplay}
-                  </p>
-                </div>
+                <span className="inline-flex items-center gap-2">
+                  <PhoneCall className="size-4 text-[#0F766E] dark:text-[#2DD4BF]" />
+                  {t("directPhoneLabel")}
+                </span>
+                <span dir="ltr" className="font-mono font-semibold text-[#0F172A] dark:text-white">
+                  {DR_ESLAM_CONTACT.phoneDisplay}
+                </span>
               </a>
 
               <a
                 href={`mailto:${DR_ESLAM_CONTACT.email}`}
-                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-all hover:border-[#1D4ED8]/40 hover:shadow-sm"
+                className="flex items-center justify-between gap-4 text-slate-600 transition-colors hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
               >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1D4ED8]">
-                  <Mail className="size-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[11px] font-bold text-slate-500">
-                    {t("directEmailLabel")}
-                  </p>
-                  <p
-                    dir="ltr"
-                    className="truncate text-xs sm:text-sm font-extrabold text-[#0A164E]"
-                  >
-                    {DR_ESLAM_CONTACT.email}
-                  </p>
-                </div>
+                <span className="inline-flex items-center gap-2 shrink-0">
+                  <Mail className="size-4 text-[#0F766E] dark:text-[#2DD4BF]" />
+                  {t("directEmailLabel")}
+                </span>
+                <span dir="ltr" className="truncate font-mono text-xs text-[#0F172A] dark:text-white">
+                  {DR_ESLAM_CONTACT.email}
+                </span>
               </a>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Streamlined Appointment Booking Form (6 Cols) */}
+          {/* Calm Editorial Appointment Form (7 Cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="lg:col-span-6"
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.45, delay: 0.08, ease: CALM_EASE }}
+            className="lg:col-span-7"
           >
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xl shadow-[#0A164E]/[0.06]">
-              <div className="flex items-center gap-3.5 pb-5 border-b border-slate-100">
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#0A164E] text-[#F5B800]">
-                  <CalendarCheck className="size-6" />
-                </div>
-                <div>
-                  <h3 className="text-lg sm:text-xl font-black text-[#0A164E]">
-                    {t("form.title")}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-500">
-                    {t("form.subtitle")}
-                  </p>
-                </div>
+            <div className="rounded-2xl border border-slate-200/90 bg-[#FAFAFA] p-6 sm:p-10 dark:border-slate-800 dark:bg-[#111827]">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                  {t("form.title")}
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  {t("form.subtitle")}
+                </p>
               </div>
 
-              <form onSubmit={handleBookingSubmit} className="mt-6 space-y-4">
-                <div>
-                  <label className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0A164E]">
-                    {t("form.nameLabel")}
-                  </label>
-                  <Input
-                    required
-                    value={patientName}
-                    onChange={(e) => setPatientName(e.target.value)}
-                    placeholder={t("form.namePlaceholder")}
-                    className="focus:border-[#1D4ED8] focus:ring-[#1D4ED8]/15"
-                  />
+              <form onSubmit={handleBookingSubmit} className="mt-8 space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                      {t("form.nameLabel")}
+                    </label>
+                    <Input
+                      required
+                      value={patientName}
+                      onChange={(e) => setPatientName(e.target.value)}
+                      placeholder={t("form.namePlaceholder")}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                      {t("form.phoneLabel")}
+                    </label>
+                    <Input
+                      required
+                      type="tel"
+                      dir="ltr"
+                      value={patientPhone}
+                      onChange={(e) => setPatientPhone(e.target.value)}
+                      placeholder={t("form.phonePlaceholder")}
+                      className="text-start"
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0A164E]">
-                    {t("form.phoneLabel")}
-                  </label>
-                  <Input
-                    required
-                    type="tel"
-                    dir="ltr"
-                    value={patientPhone}
-                    onChange={(e) => setPatientPhone(e.target.value)}
-                    placeholder={t("form.phonePlaceholder")}
-                    className="text-start focus:border-[#1D4ED8] focus:ring-[#1D4ED8]/15"
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0A164E]">
+                  <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t("form.serviceLabel")}
                   </label>
                   <select
                     value={effectiveService}
                     onChange={(e) => setSelectedService(e.target.value)}
-                    className="h-12 w-full rounded-2xl border border-slate-200/90 bg-slate-50/70 px-4 text-sm sm:text-base font-semibold text-slate-900 outline-none transition-all focus:border-[#1D4ED8] focus:bg-white focus:ring-4 focus:ring-[#1D4ED8]/15"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#0F172A] outline-none transition-colors focus:border-[#0F766E] dark:border-slate-800 dark:bg-[#0D1320] dark:text-[#F8FAFC] dark:focus:border-[#2DD4BF]"
                   >
                     {selectedService &&
                       !defaultServiceOptions.includes(selectedService) && (
@@ -343,48 +304,49 @@ export function BookingAndLocationsSection() {
                   </select>
                 </div>
 
-                {/* Visit Type Pills */}
                 <div>
-                  <label className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0A164E]">
+                  <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t("form.visitTypeLabel")}
                   </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     {[
                       { id: "new", label: t("form.visitNew") },
                       { id: "surgery", label: t("form.visitSurgery") },
                       { id: "followup", label: t("form.visitFollowup") },
-                    ].map((vt) => (
-                      <button
-                        key={vt.id}
-                        type="button"
-                        onClick={() => setVisitType(vt.id)}
-                        className={cn(
-                          "rounded-2xl border px-3 py-2.5 text-xs font-bold transition-all cursor-pointer",
-                          visitType === vt.id
-                            ? "border-[#1D4ED8] bg-[#0A164E] text-[#F5B800]"
-                            : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-[#1D4ED8]/40"
-                        )}
-                      >
-                        {vt.label}
-                      </button>
-                    ))}
+                    ].map((vt) => {
+                      const active = visitType === vt.id;
+                      return (
+                        <button
+                          key={vt.id}
+                          type="button"
+                          onClick={() => setVisitType(vt.id)}
+                          className={cn(
+                            "h-10 rounded-xl border px-3 text-xs font-medium transition-colors cursor-pointer",
+                            active
+                              ? "border-[#0F172A] bg-[#0F172A] text-white dark:border-[#F8FAFC] dark:bg-[#F8FAFC] dark:text-[#090D16]"
+                              : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-[#0D1320] dark:text-slate-300 dark:hover:border-slate-700"
+                          )}
+                        >
+                          {vt.label}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0A164E]">
+                  <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t("form.preferredDayLabel")}
                   </label>
                   <Input
                     value={preferredTime}
                     onChange={(e) => setPreferredTime(e.target.value)}
                     placeholder={t("form.preferredDayPlaceholder")}
-                    className="focus:border-[#1D4ED8] focus:ring-[#1D4ED8]/15"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0A164E]">
+                  <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t("form.notesLabel")}
                   </label>
                   <Textarea
@@ -392,28 +354,24 @@ export function BookingAndLocationsSection() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={t("form.notesPlaceholder")}
-                    className="focus:border-[#1D4ED8] focus:ring-[#1D4ED8]/15"
                   />
                 </div>
 
-                <div className="pt-2 space-y-2.5">
+                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <button
                     type="submit"
-                    className="flex h-13 w-full items-center justify-center gap-2.5 rounded-2xl bg-[#16A34A] px-6 text-base font-black text-white shadow-lg shadow-emerald-600/25 transition-all hover:bg-[#15803D] hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#0F766E] dark:bg-[#F8FAFC] dark:text-[#090D16] dark:hover:bg-[#2DD4BF] cursor-pointer"
                   >
-                    <MessageCircle className="size-5" />
+                    <MessageCircle className="size-4" />
                     <span>{t("form.submitBtn")}</span>
                   </button>
 
                   <a
                     href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
-                    className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm font-bold text-[#0A164E] transition-colors hover:bg-slate-100"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0D1320] dark:text-slate-200 dark:hover:border-slate-700"
                   >
-                    <PhoneCall className="size-4 text-[#1D4ED8]" />
+                    <PhoneCall className="size-4 text-[#0F766E] dark:text-[#2DD4BF]" />
                     <span>{t("form.callInsteadBtn")}</span>
-                    <span dir="ltr" className="font-mono text-xs text-slate-500">
-                      ({DR_ESLAM_CONTACT.phoneDisplay})
-                    </span>
                   </a>
                 </div>
               </form>
