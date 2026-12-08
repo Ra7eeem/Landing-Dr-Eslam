@@ -6,35 +6,30 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/shared/lib/utils";
 
 interface BrandLogoProps {
-  variant?: "light" | "dark";
   showText?: boolean;
   showTagline?: boolean;
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg";
   href?: string;
   className?: string;
 }
 
 /**
- * Extracted Clinic Logo from Dr. Eslam's Clinic Management System
- * Combines `/clinic-logo.svg` (the 4-square rounded geometric clinic emblem)
- * with localized typography via `next-intl`.
+ * Calm Swiss-style Clinic Identity integrating the extracted `/clinic-logo.svg`
+ * with crisp Light & Dark mode typography.
  */
 export function BrandLogo({
-  variant = "light",
   showText = true,
-  showTagline = true,
+  showTagline = false,
   size = "md",
   href = "#hero",
   className,
 }: BrandLogoProps) {
   const t = useTranslations("Brand");
-  const isLight = variant === "light";
 
-  const iconDimensions = {
-    sm: 32,
-    md: 40,
-    lg: 56,
-    xl: 76,
+  const boxSize = {
+    sm: 30,
+    md: 36,
+    lg: 48,
   }[size];
 
   const inner = (
@@ -44,21 +39,15 @@ export function BrandLogo({
         className
       )}
     >
-      {/* Extracted Clinic Logo Asset (`/clinic-logo.svg`) inside polished emblem container */}
       <span
-        style={{ width: iconDimensions, height: iconDimensions }}
-        className={cn(
-          "relative flex shrink-0 items-center justify-center rounded-2xl border p-1.5 transition-transform duration-300 group-hover:scale-105",
-          isLight
-            ? "border-white/18 bg-white/10 shadow-lg shadow-black/20 backdrop-blur-sm"
-            : "border-slate-200 bg-white shadow-md shadow-[#0A164E]/10"
-        )}
+        style={{ width: boxSize, height: boxSize }}
+        className="relative flex shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white p-1.5 transition-colors duration-200 dark:border-slate-800 dark:bg-[#111827]"
       >
         <Image
           src="/clinic-logo.svg"
           alt={t("doctorName")}
-          width={iconDimensions}
-          height={iconDimensions}
+          width={boxSize}
+          height={boxSize}
           unoptimized
           className="h-full w-full object-contain"
         />
@@ -68,22 +57,14 @@ export function BrandLogo({
         <span className="flex flex-col min-w-0 text-start">
           <span
             className={cn(
-              "truncate font-extrabold tracking-tight transition-colors",
-              size === "lg" || size === "xl"
-                ? "text-lg sm:text-2xl"
-                : "text-sm sm:text-base",
-              isLight ? "text-white" : "text-[#0A164E]"
+              "truncate font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] transition-colors",
+              size === "lg" ? "text-base sm:text-lg" : "text-sm sm:text-[15px]"
             )}
           >
             {t("doctorName")}
           </span>
           {showTagline && (
-            <span
-              className={cn(
-                "truncate text-[11px] sm:text-xs font-semibold transition-colors",
-                isLight ? "text-[#F5B800]" : "text-[#1D4ED8]"
-              )}
-            >
+            <span className="truncate text-xs text-slate-500 dark:text-slate-400">
               {t("clinicTagline")}
             </span>
           )}

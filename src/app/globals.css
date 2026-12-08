@@ -1,13 +1,26 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #f8fafc;
-  --foreground: #0b192c;
-  --navy-deep: #071932;
-  --navy-royal: #0b2545;
-  --teal-surgical: #0d9488;
-  --gold-royal: #c89d54;
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #f3f4f6;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --border-hairline: #e2e8f0;
+  --accent-medical: #0f766e;
+}
+
+.dark {
+  --background: #090d16;
+  --surface: #111827;
+  --surface-subtle: #161f30;
+  --foreground: #f8fafc;
+  --muted-foreground: #94a3b8;
+  --border-hairline: #1e293b;
+  --accent-medical: #2dd4bf;
 }
 
 @theme inline {
@@ -15,6 +28,7 @@
   --color-foreground: var(--foreground);
   --font-cairo: var(--font-cairo);
   --font-jakarta: var(--font-jakarta);
+  --font-devanagari: var(--font-devanagari);
 }
 
 html {
@@ -29,41 +43,45 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   overflow-x: clip;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
-[dir="rtl"] body,
+/* Language-specific editorial typography */
+[lang="ar"],
 [dir="rtl"] {
   font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
 }
 
-[dir="ltr"] body,
-[dir="ltr"] {
+[lang="en"] {
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-/* Custom thin luxury scrollbar */
+[lang="hi"] {
+  font-family: var(--font-devanagari), var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+/* Subtle architectural scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 6px;
+  width: 7px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgba(148, 163, 184, 0.45);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0d9488;
+  background: rgba(15, 118, 110, 0.7);
 }
 
-/* Hide horizontal scrollbar for mobile pill tabs while keeping scroll */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

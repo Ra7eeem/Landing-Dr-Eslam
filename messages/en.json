@@ -2,54 +2,52 @@
   "Brand": {
     "doctorName": "Dr. Eslam Karima",
     "doctorFullName": "Dr. Eslam Abdallah Mohammed Karima",
-    "clinicTagline": "Consultant ENT & Head-Neck Surgeon • SCFHS",
-    "switchingToAr": "جاري التحويل إلى العربية...",
-    "switchingToEn": "Switching to English...",
-    "transitionSubtitle": "Otolaryngology (ENT) & Head-Neck Surgery Clinic"
+    "clinicTagline": "Consultant ENT & Head-Neck Surgeon",
+    "switchingToAr": "جاري التحويل إلى العربية",
+    "switchingToEn": "Switching to English",
+    "switchingToHi": "हिन्दी में बदला जा रहा है",
+    "transitionSubtitle": "Otolaryngology (ENT) & Head-Neck Surgery Practice"
   },
   "Nav": {
-    "home": "Home",
     "about": "About",
-    "services": "Specialties",
-    "timeline": "Career",
-    "education": "Education",
-    "reviews": "Reviews",
-    "booking": "Clinics & Book",
+    "services": "Services",
+    "timeline": "Experience",
+    "booking": "Contact",
+    "education": "Medical Education",
+    "reviews": "Patient Stories",
     "faq": "FAQ",
     "bookNow": "Book Appointment",
     "whatsapp": "WhatsApp",
     "directCall": "Direct Call",
-    "downloadCv": "Download Official CV (PDF)",
-    "switchLangLabel": "العربية",
-    "switchLangAria": "التبديل إلى اللغة العربية",
+    "downloadCv": "Official Curriculum Vitae (PDF)",
+    "langMenuAria": "Select language",
+    "themeToggleAria": "Toggle light and dark theme",
+    "lightMode": "Light Mode",
+    "darkMode": "Dark Mode",
     "menuAria": "Toggle navigation menu"
   },
   "Hero": {
-    "kicker": "ENT CONSULTANT • SCFHS & EGYPTIAN FELLOWSHIP",
+    "kicker": "CONSULTANT OTOLARYNGOLOGIST & HEAD-NECK SURGEON",
     "topPill": "Board-Certified ENT Consultant • Egypt & SCFHS Accredited",
     "name": "Dr. Eslam Abdallah Mohammed Karima",
     "title": "Consultant Otolaryngologist (ENT) & Head & Neck Surgeon",
     "pillar1": "Clinical Leader",
-    "pillar2": "Surgical Expert",
+    "pillar2": "Endoscopic Surgeon",
     "pillar3": "Fellowship Educator",
-    "pillar4": "Research Leader",
-    "bioSummary": "ENT Consultant with over 13 years of comprehensive clinical, surgical, academic, and leadership experience in Otolaryngology and Head & Neck Surgery. Expert in Endoscopic Sinus Surgery, Microscopic & Endoscopic Ear Surgery, Rhinology, Coblation Sleep Surgery, and Head & Neck procedures.",
-    "primaryCta": "Book Appointment",
-    "whatsappCta": "WhatsApp Quick Contact",
-    "cvCta": "Official CV (PDF)",
-    "whatsappDefaultMsg": "Hello Dr. Eslam Karima's Clinic, I would like to book an ENT consultation.",
+    "pillar4": "Research Director",
+    "bioSummary": "Over 13 years of clinical, surgical, academic, and departmental leadership experience in Otolaryngology and Head & Neck Surgery. Specializing in Endoscopic Sinus Surgery, Microscopic & Endoscopic Otology, Coblation Sleep Surgery, and Head & Neck procedures with calm, patient-first precision.",
+    "primaryCta": "Request Consultation",
+    "whatsappCta": "WhatsApp Inquiry",
+    "cvCta": "Curriculum Vitae (PDF)",
+    "whatsappDefaultMsg": "Hello Dr. Eslam Karima's Clinic, I would like to request an ENT consultation.",
     "highlight1Title": "Cairo University Medicine",
     "highlight1Sub": "Very Good with Honors (2010)",
     "highlight2Title": "Egyptian ENT Fellowship (2020)",
     "highlight2Sub": "Official Trainer No. 7410",
     "highlight3Title": "Kafr El-Sheikh, Egypt",
     "portraitAlt": "Dr. Eslam Abdallah Mohammed Karima - Consultant Otolaryngologist (ENT) & Head & Neck Surgeon",
-    "availableBadge": "Accepting Consultations",
-    "deputyHeadBadge": "Deputy Head of ENT Dept.",
-    "yearsShort": "Yrs Exp.",
-    "scfhsFloatTop": "SCFHS • VALID & ACTIVE",
-    "scfhsFloatTitle": "Consultant ENT (Saudi)",
-    "dataflowFloatTop": "DATAFLOW VERIFIED"
+    "scfhsCaption": "SCFHS • Accredited Consultant",
+    "dataflowCaption": "DataFlow • Primary Source Verified"
   },
   "Trust": {
     "stats": {
@@ -58,8 +56,8 @@
         "sublabel": "Dedicated ENT & Head-Neck Care"
       },
       "s2": {
-        "label": "ENT Doctors Reached",
-        "sublabel": "Across Fellowship & Surgical Channels"
+        "label": "Physicians Reached",
+        "sublabel": "Fellowship & Surgical Education Channels"
       },
       "s3": {
         "label": "Specialized Procedures",
@@ -74,43 +72,43 @@
       "scfhs": {
         "status": "VALID & ACTIVE",
         "authority": "Saudi Commission for Health Specialties (SCFHS)",
-        "rank": "CONSULTANT — Otolaryngology (ENT)",
-        "specialty": "Otolaryngology – Head & Neck Surgery"
+        "rank": "Consultant — Otolaryngology (ENT)",
+        "specialty": "Active Consultant Classification"
       },
       "dataflow": {
-        "status": "VERIFIED • POSITIVE",
+        "status": "VERIFIED POSITIVE",
         "authority": "DataFlow Primary Source Verification",
-        "rank": "PRIMARY SOURCE VERIFIED",
-        "specialty": "International Credential & License Authentication"
+        "rank": "International Credential Authentication",
+        "specialty": "Verified Positive Report"
       },
       "egypt": {
-        "status": "MOH License #234549",
+        "status": "MOH #234549",
         "authority": "Egyptian MOH, Medical Syndicate & Fellowship",
         "rank": "Consultant & Official Fellowship Trainer",
-        "specialty": "Consultant Reg #170918 • Trainer #7410 • Syndicate #231549"
+        "specialty": "Consultant #170918 • Trainer #7410 • Syndicate #231549"
       }
     }
   },
   "About": {
-    "kicker": "VERIFIED BIOGRAPHY & ACADEMIC CREDENTIALS",
+    "kicker": "ACADEMIC & CLINICAL PROFILE",
     "title": "About Dr. Eslam Abdallah Mohammed Karima",
-    "subtitle": "Over 13 years uniting high-precision endoscopic & microsurgical mastery, hospital department leadership, clinical research direction, and official fellowship training.",
-    "philosophyTitle": "Clinical Philosophy & Patient Care",
-    "philosophySubtitle": "Evidence-Based Diagnosis • Minimally Invasive Surgery",
-    "philosophyBody": "Dr. Eslam Karima believes exceptional ENT care begins with attentive listening and high-definition endoscopic diagnosis before recommending any surgical intervention. When surgery is indicated, minimally invasive endoscopic, microscopic, and low-temperature Coblation plasma techniques ensure maximum precision, minimal discomfort, and rapid recovery.",
-    "strengthsHeading": "Core Clinical & Leadership Strengths",
+    "subtitle": "Over 13 years uniting minimally invasive endoscopic and microsurgical precision, hospital department leadership, clinical research direction, and fellowship mentorship.",
+    "philosophyTitle": "Clinical Philosophy & Standard of Care",
+    "philosophySubtitle": "Evidence-Based Diagnosis • Tissue-Sparing Surgery",
+    "philosophyBody": "Dr. Eslam Karima believes trustworthy ENT care begins with unhurried listening and high-definition endoscopic evaluation before considering surgery. When surgical intervention is clinically warranted, tissue-sparing endoscopic, microscopic, and low-temperature Coblation techniques ensure precision, minimal discomfort, and swift recovery.",
+    "strengthsHeading": "Core Clinical Competencies",
     "strengths": {
       "k1": "Extensive Surgical Experience",
-      "k2": "Endoscopic & Microsurgical Expertise",
-      "k3": "Clinical Research & Quality Improvement",
+      "k2": "Endoscopic & Microsurgical Precision",
+      "k3": "Clinical Research & Quality Governance",
       "k4": "Academic Leadership & Teaching",
       "k5": "Fellowship Training & Mentorship",
-      "k6": "Strong Communication & Teamwork",
-      "k7": "Patient-Centered Care"
+      "k6": "Clear Patient Communication",
+      "k7": "Patient-Centered Ethical Care"
     },
-    "positionsTitle": "Current Leadership & Consultant Positions",
-    "positionsSubtitle": "Active Clinical, Academic & Research Appointments",
-    "activeBadge": "Active",
+    "positionsTitle": "Current Leadership & Consultant Appointments",
+    "positionsSubtitle": "Active Hospital, Insurance & Fellowship Roles",
+    "activeBadge": "Current",
     "positions": {
       "p1": {
         "role": "Deputy Head of ENT Department",
@@ -126,18 +124,18 @@
       },
       "p4": {
         "role": "Official Fellowship Trainer",
-        "place": "Egyptian Ministry of Health – Fellowship of Otolaryngology (#7410)"
+        "place": "Egyptian Ministry of Health – Trainer No. 7410"
       }
     },
-    "personalTitle": "Personal Information, Languages & Scientific Memberships",
-    "locationLabel": "Location:",
+    "personalTitle": "Personal Details & Scientific Memberships",
+    "locationLabel": "Residence:",
     "locationValue": "Kafr El-Sheikh, Egypt (Egyptian • Married)",
     "languagesValue": "Arabic (Native) • English (Very Good)",
-    "membership1": "Member of Egyptian Society of Otolaryngology",
-    "membership2": "Member of Egyptian Medical Syndicate",
-    "portraitCaption": "Dr. Eslam Abdallah Karima — ENT Consultant & Official Fellowship Trainer",
-    "educationTitle": "Academic Education & Degrees",
-    "educationSubtitle": "Cairo University & Egyptian Fellowship",
+    "membership1": "Member, Egyptian Society of Otolaryngology",
+    "membership2": "Member, Egyptian Medical Syndicate",
+    "portraitCaption": "Dr. Eslam Abdallah Karima — ENT Consultant & Fellowship Trainer",
+    "educationTitle": "Academic Qualifications",
+    "educationSubtitle": "Cairo University & Egyptian Board Fellowship",
     "edu1": {
       "date": "December 2020",
       "honor": "Board Fellowship Certification",
@@ -150,8 +148,8 @@
       "degree": "M.B.B.Ch – Bachelor of Medicine and Surgery",
       "institution": "Faculty of Medicine (Kasr Al-Ainy), Cairo University"
     },
-    "licensesTitle": "Official Licenses & Registrations",
-    "licensesSubtitle": "Tap any registration ID to copy for verification",
+    "licensesTitle": "Official Registrations & Licenses",
+    "licensesSubtitle": "Select any number to copy for primary verification",
     "copiedToast": "Copied {label}: {value}",
     "licenses": {
       "l1": "Egyptian Ministry of Health License",
@@ -163,151 +161,151 @@
     }
   },
   "Services": {
-    "kicker": "COMPREHENSIVE ENT SURGICAL & ENDOSCOPIC REPERTOIRE",
-    "title": "Medical Specialties & Surgical Expertise",
-    "subtitle": "Complete clinical and surgical care spanning 28 specialized procedures across Rhinology, Microscopic & Endoscopic Otology, Coblation Sleep Surgery, Head & Neck Surgery, and HD Endoscopy.",
-    "tabAll": "All Specialties (28 Procedures)",
+    "kicker": "CLINICAL & SURGICAL SCOPE",
+    "title": "Medical Specialties & Surgical Repertoire",
+    "subtitle": "Comprehensive diagnostic and operative care across 28 specialized procedures spanning Rhinology, Microscopic & Endoscopic Otology, Coblation Sleep Surgery, Head & Neck Surgery, and Endoscopy.",
+    "tabAll": "All Specialties (28)",
     "tabRhinology": "Rhinology & Sinus",
     "tabOtology": "Otology (Ear)",
     "tabSleep": "Sleep & Coblation",
     "tabHeadNeck": "Head & Neck",
-    "tabEndoscopy": "HD Endoscopy",
-    "tapHint": "Tap any procedure to pre-fill consultation booking",
-    "bookSpecialty": "Book Specialty",
+    "tabEndoscopy": "Endoscopy Unit",
+    "tapHint": "Select any procedure to pre-fill a consultation request",
+    "bookSpecialty": "Inquire About Specialty",
     "categories": {
       "rhinology": {
         "title": "Rhinology & Endoscopic Sinus Surgery",
-        "subtitle": "Minimally Invasive Endoscopic Precision",
-        "tag": "7 Specialized Procedures",
-        "description": "Advanced functional endoscopic management of chronic sinusitis, nasal polyps, septal deviation, tear duct obstruction, functional rhinoplasty, and refractory epistaxis.",
+        "subtitle": "Scarless Functional Endoscopic Intervention",
+        "tag": "7 Procedures",
+        "description": "Endoscopic treatment of chronic rhinosinusitis, nasal polyposis, septal deviation, lacrimal duct obstruction, and refractory epistaxis.",
         "p1": "Functional Endoscopic Sinus Surgery",
         "p2": "Nasal Septal Deviation Correction",
-        "p3": "Inferior Turbinate Reduction & Remodeling",
+        "p3": "Inferior Turbinate Reduction",
         "p4": "Endoscopic Nasal Polyposis Clearance",
-        "p5": "Scarless Endoscopic Tear Duct Surgery",
+        "p5": "Endoscopic Dacryocystorhinostomy (Tear Duct)",
         "p6": "Endoscopic Refractory Epistaxis Control",
         "p7": "Coblation-Assisted Nasal & Functional Procedures"
       },
       "otology": {
         "title": "Otology: Microscopic & Endoscopic Ear Surgery",
-        "subtitle": "Hearing Restoration & Tympanic Reconstruction",
-        "tag": "Microscopic & Endoscopic",
-        "description": "High-magnification microscopic and transcanal endoscopic ear procedures focused on tympanic membrane repair, ossicular chain reconstruction, and chronic mastoid disease clearance.",
-        "p1": "Eardrum Perforation Grafting & Repair",
-        "p2": "Chronic Mastoid & Cholesteatoma Clearance",
+        "subtitle": "Tympanic Reconstruction & Hearing Restoration",
+        "tag": "5 Procedures",
+        "description": "High-magnification microscopic and transcanal endoscopic procedures for eardrum grafting, ossicular reconstruction, and chronic middle-ear disease.",
+        "p1": "Tympanic Membrane Grafting & Repair",
+        "p2": "Mastoid & Cholesteatoma Clearance",
         "p3": "Ossicular Chain Hearing Reconstruction",
-        "p4": "High-Precision Microsurgical Otology",
+        "p4": "Microsurgical Middle-Ear Procedures",
         "p5": "Scarless Transcanal Endoscopic Ear Surgery"
       },
       "sleep": {
         "title": "Sleep Surgery (Snoring & OSA) & Coblation",
         "subtitle": "Low-Temperature Plasma for Gentle Recovery",
-        "tag": "Coblation Technology",
-        "description": "Targeted surgical solutions for snoring, Obstructive Sleep Apnea (OSA), and pediatric/adult tonsillar & adenoid hypertrophy utilizing bloodless low-temperature Coblation technology.",
-        "p1": "Controlled Low-Temperature Plasma Ablation",
-        "p2": "Safe Pediatric & Adult Tonsil Removal",
-        "p3": "Endoscopic & Coblation Adenoid Removal",
-        "p4": "Palatal & Pharyngeal Airway Remodeling",
-        "p5": "Multi-Level Sleep-Disordered Breathing Surgery"
+        "tag": "5 Procedures",
+        "description": "Targeted airway remodeling for snoring, Obstructive Sleep Apnea (OSA), and pediatric or adult tonsil and adenoid hypertrophy using Coblation.",
+        "p1": "Controlled Low-Temperature Coblation Surgery",
+        "p2": "Pediatric & Adult Tonsillectomy",
+        "p3": "Endoscopic & Coblation Adenoidectomy",
+        "p4": "Palatal & Pharyngeal Reconstruction (UPPP)",
+        "p5": "Sleep-Disordered Breathing Airway Procedures"
       },
       "headNeck": {
         "title": "Head & Neck Surgery & Skull Base Procedures",
-        "subtitle": "Oncologic, Congenital & Salivary Gland Precision",
-        "tag": "Complex Head & Neck",
-        "description": "Comprehensive surgical care for cervical masses, congenital midline cysts, salivary gland disorders, airway management, and multidisciplinary skull base surgery.",
+        "subtitle": "Oncologic, Congenital & Salivary Precision",
+        "tag": "6 Procedures",
+        "description": "Surgical management of cervical masses, congenital midline cysts, salivary gland disorders, airway security, and skull base team surgery.",
         "p1": "Diagnostic & Therapeutic Neck Mass Excision",
-        "p2": "Congenital Midline Neck Cyst Excision (Sistrunk)",
-        "p3": "Parotid & Submandibular Salivary Gland Surgery",
-        "p4": "Benign & Malignant Head-Neck Tumor Resection",
+        "p2": "Thyroglossal Duct Cyst Excision",
+        "p3": "Parotid & Submandibular Salivary Procedures",
+        "p4": "Head & Neck Tumor Resection",
         "p5": "Surgical Airway Management & Tracheostomy",
-        "p6": "Multidisciplinary Endoscopic Skull Base Team"
+        "p6": "Endoscopic Skull Base Surgery (Team Member)"
       },
       "endoscopy": {
-        "title": "Diagnostic & Therapeutic ENT Endoscopy Unit",
-        "subtitle": "HD Visualization of Voice, Airway & Swallowing",
-        "tag": "Rigid & Flexible HD",
-        "description": "High-definition rigid and flexible endoscopic evaluation, biopsy, and safe foreign body extraction across nasal passages, vocal cords, bronchi, and esophagus.",
-        "p1": "HD Office & Operative Nasal/Sinus Endoscopy",
-        "p2": "Awake Flexible Vocal Cord & Pharyngeal Endoscopy",
-        "p3": "Micro-Laryngeal Diagnostic & Therapeutic Endoscopy",
-        "p4": "Tracheobronchial Inspection & Foreign Body Removal",
-        "p5": "Diagnostic & Therapeutic Upper Esophagoscopy"
+        "title": "Diagnostic & Therapeutic Endoscopy Unit",
+        "subtitle": "High-Definition Voice, Airway & Swallowing Assessment",
+        "tag": "5 Procedures",
+        "description": "Rigid and flexible high-definition endoscopic evaluation and foreign-body retrieval across nasal, laryngeal, bronchial, and esophageal airways.",
+        "p1": "Diagnostic & Operative Nasal Endoscopy",
+        "p2": "Awake Flexible Nasolaryngoscopy",
+        "p3": "Micro-Laryngeal Rigid Endoscopy",
+        "p4": "Diagnostic & Therapeutic Bronchoscopy",
+        "p5": "Diagnostic & Therapeutic Esophagoscopy"
       }
     }
   },
   "Timeline": {
-    "kicker": "CLINICAL & ACADEMIC CAREER PROGRESSION (2011 – PRESENT)",
-    "title": "Career Timeline & Clinical Milestones",
+    "kicker": "CAREER PROGRESSION (2011 – PRESENT)",
+    "title": "Clinical Experience & Academic Leadership",
     "items": {
       "t1": {
         "period": "2025 – Present",
         "badge": "Department Leadership",
         "role": "Deputy Head of ENT Department",
         "institution": "Kafr El-Sheikh General Hospital",
-        "details": "Leading clinical operations, major surgical lists, emergency ENT coverage, and multidisciplinary patient care standards."
+        "details": "Overseeing outpatient clinics, inpatient care, emergency ENT services, and major operative schedules."
       },
       "t2": {
         "period": "2020 – Present",
         "badge": "Consultant Surgeon",
         "role": "ENT Consultant",
         "institution": "Kafr El-Sheikh General Hospital & Al-Obour Health Insurance Hospital",
-        "details": "Performing advanced endoscopic sinus, microscopic/endoscopic ear, sleep/Coblation, and head & neck surgical procedures."
+        "details": "Performing advanced endoscopic sinus, microscopic/endoscopic ear, Coblation sleep, and head & neck surgeries."
       },
       "t3": {
         "period": "2020 – Present",
         "badge": "Fellowship Mentorship",
         "role": "Official Fellowship Trainer",
         "institution": "Egyptian Fellowship of Otolaryngology – MOH (Trainer No. 7410)",
-        "details": "Training and supervising ENT fellows and residents in clinical diagnostics, endoscopic techniques, and operative surgery."
+        "details": "Supervising and training ENT fellows and residents in clinical diagnostics, endoscopy, and surgical technique."
       },
       "t4": {
         "period": "2020 – Present",
         "badge": "Clinical Research",
         "role": "Head of Clinical Research Department",
         "institution": "Kafr El-Sheikh General Hospital",
-        "details": "Directing clinical research initiatives, quality improvement projects, academic rounds, and morbidity & mortality reviews."
+        "details": "Leading clinical research protocols, quality improvement initiatives, and morbidity & mortality reviews."
       },
       "t5": {
         "period": "2016 – 2020",
-        "badge": "Multi-Center Fellowship",
+        "badge": "Fellowship Residency",
         "role": "Fellowship Trainee (Otorhinolaryngology – Head & Neck)",
         "institution": "Damnhour Medical National Institute, Kafr El-Sheikh General Hospital & Tanta University Hospitals",
-        "details": "Intensive multi-center surgical residency and fellowship rotation culminating in the Egyptian Fellowship certification in Dec 2020."
+        "details": "Multi-center surgical training culminating in the Egyptian Fellowship certification in December 2020."
       },
       "t6": {
         "period": "2013 – 2016",
         "badge": "Specialty Residency",
         "role": "ENT Resident",
         "institution": "Kafr El-Sheikh General Hospital",
-        "details": "Managing ENT outpatient clinics, inpatient care, acute ENT emergencies, and foundational surgical procedures."
+        "details": "Managing ENT clinics, inpatient wards, acute emergencies, and core operative procedures."
       },
       "t7": {
         "period": "2011 – 2013",
         "badge": "Cairo University",
         "role": "General Practitioner & House Officer",
         "institution": "Cairo University Hospitals & Primary Health Care Hospitals",
-        "details": "Foundational clinical and surgical rotations at Cairo University Hospitals after graduating Very Good with Honors."
+        "details": "Foundational clinical rotations at Cairo University Hospitals following honors graduation."
       }
     },
-    "highlightsTitle": "Professional Experience Highlights",
+    "highlightsTitle": "Clinical Practice Highlights",
     "highlights": {
-      "h1": "Managing ENT outpatient clinics, in-patient care and emergency cases.",
-      "h2": "Performing a wide range of ENT and Head & Neck surgeries.",
-      "h3": "Training and supervising ENT fellows, residents and medical staff.",
-      "h4": "Participating in clinical research and quality improvement projects.",
-      "h5": "Active participation in morbidity & mortality meetings.",
-      "h6": "Regular academic meetings, teaching rounds and case discussions.",
-      "h7": "Delivering lectures, courses and workshops nationally and internationally."
+      "h1": "Managing ENT outpatient clinics, inpatient wards, and acute emergency cases.",
+      "h2": "Performing a comprehensive spectrum of ENT and Head & Neck operations.",
+      "h3": "Training and supervising ENT fellows, residents, and clinical staff.",
+      "h4": "Leading clinical research and hospital quality improvement initiatives.",
+      "h5": "Active contributor to regular morbidity and mortality governance meetings.",
+      "h6": "Conducting regular academic rounds, teaching sessions, and case reviews.",
+      "h7": "Delivering invited lectures, courses, and surgical workshops nationally and internationally."
     },
-    "teachingTitle": "Teaching, Live Surgeries & Conferences",
+    "teachingTitle": "Academic Teaching & Conferences",
     "teaching": {
       "a1": "Official Fellowship Trainer – Egyptian Ministry of Health.",
-      "a2": "Trainer and instructor in numerous national and international courses, workshops and live surgeries.",
-      "a3": "Speaker and live surgery demonstrator in many conferences.",
-      "a4": "Training colleagues on ENT-HN examination skills and surgical procedures.",
-      "a5": "Attended and organized numerous conferences, workshops and hands-on courses in Egypt and internationally."
+      "a2": "Instructor in national and international surgical courses, workshops, and live surgeries.",
+      "a3": "Invited speaker and live surgery demonstrator at specialized ENT conferences.",
+      "a4": "Mentoring physicians in ENT-HN clinical examination and operative skills.",
+      "a5": "Organizer and participant in hands-on surgical workshops in Egypt and abroad."
     },
-    "coursesTitle": "Selected Surgical Courses & Workshops",
+    "coursesTitle": "Selected Advanced Workshops",
     "courses": {
       "c1": "Endoscopic Sinus Surgery",
       "c2": "Endoscopic Ear Surgery",
@@ -321,132 +319,131 @@
     }
   },
   "EducationHub": {
-    "kicker": "DIGITAL MEDICAL EDUCATION & PROFESSIONAL OUTREACH",
-    "title": "Educational Platforms Trusted by 5,300+ ENT Physicians",
-    "subtitle": "Beyond the operating theater, Dr. Eslam leads specialized surgical education channels training thousands of ENT doctors alongside community health awareness.",
+    "kicker": "DIGITAL MEDICAL EDUCATION & OUTREACH",
+    "title": "Educational Platforms Followed by 5,300+ ENT Physicians",
+    "subtitle": "Alongside clinical practice, Dr. Eslam curates open surgical education channels for ENT specialists and accessible health guidance for patients.",
     "channels": {
       "ch1": {
-        "badge": "2,800+ ENT Doctors",
+        "badge": "2,800+ Doctors",
         "title": "ENT Fellowship Curriculum",
-        "subtitle": "Telegram Medical Education Channel",
-        "description": "Comprehensive academic lectures covering all ENT–Head & Neck curriculum topics."
+        "subtitle": "Telegram • Comprehensive Academic Lectures",
+        "description": "Structured curriculum lectures covering core and advanced Otolaryngology–Head & Neck topics."
       },
       "ch2": {
-        "badge": "2,500+ ENT Doctors",
+        "badge": "2,500+ Doctors",
         "title": "Endoscopic & Microscopic Skills Course",
-        "subtitle": "Telegram Surgical Skills Course",
-        "description": "Focused practical course dedicated to mastering endoscopic and microscopic ENT surgical skills."
+        "subtitle": "Telegram • Operative Skills Training",
+        "description": "Focused practical training dedicated to endoscopic and microsurgical ENT techniques."
       },
       "ch3": {
-        "badge": "Educational Surgical Content",
-        "title": "YouTube Channel (Surgical Demonstrations)",
-        "subtitle": "Live Surgeries & Operative Techniques",
-        "description": "Unedited live surgeries and step-by-step operative techniques for continuous surgical education."
+        "badge": "Operative Archive",
+        "title": "YouTube Surgical Demonstrations",
+        "subtitle": "YouTube • Unedited Live Operative Techniques",
+        "description": "Unedited surgical recordings demonstrating anatomical landmarks and step-by-step technique."
       },
       "ch4": {
-        "badge": "Public Health Awareness",
-        "title": "Facebook Health Education Page",
-        "subtitle": "Community Medical Awareness",
-        "description": "Accessible health awareness & patient education videos answering common ENT health concerns."
+        "badge": "Patient Awareness",
+        "title": "Community Health Education Page",
+        "subtitle": "Facebook • Public Medical Guidance",
+        "description": "Clear, evidence-based health awareness videos addressing everyday ENT conditions."
       }
     }
   },
   "Reviews": {
-    "kicker": "PATIENT TRUST & RECOVERY STORIES",
-    "title": "Patient Reviews & Testimonials",
-    "subtitle": "Real experiences from patients treated with minimally invasive endoscopic, microscopic, and Coblation techniques (swipe left or right on mobile).",
-    "swipeHint": "Swipe to browse patient stories",
+    "kicker": "PATIENT PERSPECTIVES",
+    "title": "Patient Experiences",
+    "subtitle": "Reflections from patients treated with minimally invasive endoscopic, microscopic, and Coblation care.",
     "prevAria": "Previous testimonial",
     "nextAria": "Next testimonial",
     "items": {
       "r1": {
         "name": "Mr. Mahmoud Abdelrahman",
         "procedure": "Endoscopic Sinus Surgery (FESS) & Septoplasty",
-        "quote": "After years of chronic sinus headaches and blocked breathing, Dr. Eslam explained my CT scan clearly and performed endoscopic sinus surgery. My breathing is completely restored with zero external scar and smooth follow-up.",
+        "quote": "After years of chronic sinus headaches and nasal blockage, Dr. Eslam reviewed my CT scan with calm clarity and performed endoscopic surgery. My breathing is completely restored without any external incision.",
         "location": "Kafr El-Sheikh",
         "verified": "Verified Surgical Patient"
       },
       "r2": {
         "name": "Mother of Omar Khaled",
         "procedure": "Coblation Tonsillectomy & Adenoidectomy",
-        "quote": "My son struggled with severe snoring and sleep apnea. Thanks to Dr. Eslam using Coblation technology, recovery was remarkably gentle with minimal pain, and he sleeps peacefully now.",
+        "quote": "My son suffered from severe snoring and sleep apnea. With Coblation technology, post-operative discomfort was remarkably mild and his recovery was calm and swift.",
         "location": "Kafr El-Sheikh",
         "verified": "Pediatric Coblation Care"
       },
       "r3": {
         "name": "Eng. Sara El-Shenawy",
-        "procedure": "Endoscopic Tympanoplasty (Ear Surgery)",
-        "quote": "I underwent endoscopic eardrum repair with Dr. Eslam with zero incision behind the ear. My hearing improved dramatically and the post-operative care was truly world-class.",
+        "procedure": "Endoscopic Tympanoplasty",
+        "quote": "I underwent endoscopic eardrum repair without any incision behind the ear. My hearing improved significantly and every follow-up visit was thorough and reassuring.",
         "location": "Delta Region",
-        "verified": "Endoscopic Ear Patient"
+        "verified": "Endoscopic Otology"
       },
       "r4": {
         "name": "Mr. Tarek El-Gendy",
-        "procedure": "Sleep Apnea & Snoring Airway Surgery",
-        "quote": "Thorough flexible endoscopy in the clinic pinpointed the exact cause of my sleep apnea before deciding on treatment. Dr. Eslam is deeply ethical, honest, and surgically gifted.",
+        "procedure": "Sleep Apnea & Airway Endoscopy",
+        "quote": "A careful flexible endoscopy exam identified the exact cause of my sleep apnea before discussing surgery. Deeply ethical, unhurried, and clinically precise.",
         "location": "Kafr El-Sheikh",
-        "verified": "Sleep Surgery Patient"
+        "verified": "Sleep Airway Patient"
       }
     }
   },
   "Booking": {
-    "kicker": "CLINIC LOCATIONS, AFFILIATIONS & INSTANT BOOKING",
-    "title": "Clinics, Working Schedule & Appointment Booking",
-    "subtitle": "Select a location to view map details, or submit the streamlined booking form to confirm your appointment directly via official WhatsApp.",
-    "locationsHeading": "Consultation Clinic & Hospital Affiliations",
+    "kicker": "PRACTICE LOCATIONS & APPOINTMENTS",
+    "title": "Clinics, Schedule & Consultation Request",
+    "subtitle": "Select a practice location to view its map, or submit an appointment request for direct confirmation via official clinic WhatsApp.",
+    "locationsHeading": "Practice & Hospital Affiliations",
     "openInMaps": "Open in Google Maps",
-    "directPhoneLabel": "Official Booking Phone & WhatsApp",
-    "directEmailLabel": "Official Email Address",
+    "directPhoneLabel": "Official Phone & WhatsApp",
+    "directEmailLabel": "Email Address",
     "locations": {
       "loc1": {
-        "badge": "Private Booking",
-        "name": "Dr. Eslam Karima Private ENT & Endoscopy Clinic",
-        "role": "HD Endoscopic Examination • Surgical Consultations & Follow-up",
-        "address": "Kafr El-Sheikh, Egypt (Exact clinic pin & confirmed slot shared immediately upon booking)",
-        "schedule": "Daily advance booking via Phone or WhatsApp for zero-wait scheduled consultations"
+        "badge": "Private Practice",
+        "name": "Dr. Eslam Karima Private ENT Clinic",
+        "role": "HD Endoscopic Evaluation • Surgical Consultations & Follow-up",
+        "address": "Kafr El-Sheikh, Egypt (Exact clinic directions shared upon slot confirmation)",
+        "schedule": "Daily advance scheduling via Phone or WhatsApp for punctual consultations"
       },
       "loc2": {
-        "badge": "Hospital Leadership",
+        "badge": "Department Leadership",
         "name": "Kafr El-Sheikh General Hospital",
         "role": "Deputy Head of ENT Dept. • Head of Clinical Research • Consultant Surgeon",
         "address": "Kafr El-Sheikh City, Kafr El-Sheikh Governorate, Egypt",
-        "schedule": "Major ENT-HN Operations • Fellowship Training • Departmental Leadership"
+        "schedule": "Major ENT-HN Operations • Fellowship Supervision • Clinical Governance"
       },
       "loc3": {
-        "badge": "Health Insurance Affiliation",
+        "badge": "Health Insurance",
         "name": "Al-Obour Health Insurance Hospital",
         "role": "Consultant Otolaryngologist (ENT) & Head & Neck Surgeon",
         "address": "Kafr El-Sheikh, Egypt",
-        "schedule": "Consultant ENT Clinics & Specialized Health Insurance Surgeries"
+        "schedule": "Consultant ENT Clinics & Specialized Health Insurance Procedures"
       }
     },
     "form": {
-      "title": "Streamlined Appointment Booking",
-      "subtitle": "Fast slot confirmation directly via official clinic WhatsApp",
+      "title": "Request an Appointment",
+      "subtitle": "Sent directly to the clinic team via WhatsApp for prompt slot confirmation",
       "nameLabel": "Patient Full Name *",
-      "namePlaceholder": "e.g. Mohamed Ahmed Abdallah",
+      "namePlaceholder": "Mohamed Ahmed Abdallah",
       "phoneLabel": "Mobile / WhatsApp Number *",
       "phonePlaceholder": "+20 10xxxxxxxx",
-      "serviceLabel": "Required Specialty or Procedure",
+      "serviceLabel": "Specialty or Procedure",
       "serviceGeneral": "General ENT & Endoscopic Consultation",
       "serviceSinus": "Rhinology & Endoscopic Sinus Surgery (FESS / Septoplasty)",
       "serviceEar": "Microscopic & Endoscopic Ear Surgery / Hearing",
-      "serviceSleep": "Snoring, Sleep Apnea & Coblation Tonsil/Adenoid Surgery",
-      "serviceHeadNeck": "Head & Neck Surgery / Salivary & Neck Masses",
+      "serviceSleep": "Snoring, Sleep Apnea & Coblation Surgery",
+      "serviceHeadNeck": "Head & Neck / Salivary Gland Surgery",
       "serviceEndoscopy": "Voice, Laryngeal & Airway Endoscopy",
       "visitTypeLabel": "Visit Type",
-      "visitNew": "New Consultation",
-      "visitSurgery": "Pre-Surgical Opinion / CT & Scan Review",
+      "visitNew": "Initial Consultation",
+      "visitSurgery": "Surgical Opinion / Scan Review",
       "visitFollowup": "Post-Procedure Follow-up",
       "preferredDayLabel": "Preferred Day or Time",
-      "preferredDayPlaceholder": "e.g. Saturday evening or earliest available slot",
-      "notesLabel": "Symptoms Summary or Notes (Optional)",
-      "notesPlaceholder": "Briefly describe symptoms or any available scans...",
-      "submitBtn": "Confirm & Send via WhatsApp",
-      "callInsteadBtn": "Or Call Clinic Directly",
+      "preferredDayPlaceholder": "e.g. Saturday evening or earliest slot",
+      "notesLabel": "Brief Symptoms or Notes (Optional)",
+      "notesPlaceholder": "Briefly note symptoms or available imaging...",
+      "submitBtn": "Send Request via WhatsApp",
+      "callInsteadBtn": "Call Clinic Directly",
       "validationError": "Please enter the patient's full name and a valid phone number.",
-      "successToast": "Booking request prepared! Opening official clinic WhatsApp...",
-      "whatsappTemplateTitle": "Appointment Booking Request — Dr. Eslam Karima Clinic",
+      "successToast": "Appointment details prepared. Opening clinic WhatsApp...",
+      "whatsappTemplateTitle": "Appointment Request — Dr. Eslam Karima Clinic",
       "whatsappName": "Patient Name",
       "whatsappPhone": "Phone",
       "whatsappService": "Specialty / Procedure",
@@ -456,48 +453,48 @@
     }
   },
   "Faq": {
-    "kicker": "EVIDENCE-BASED PATIENT GUIDANCE",
+    "kicker": "PATIENT GUIDANCE",
     "title": "Frequently Asked Questions",
-    "subtitle": "Clear answers to common patient questions regarding consultations, endoscopic sinus & ear procedures, and Coblation technology.",
+    "subtitle": "Clear clinical answers regarding consultations, endoscopic surgery, and Coblation recovery.",
     "items": {
       "q1": {
         "q": "When is Functional Endoscopic Sinus Surgery (FESS) recommended over medication?",
-        "a": "FESS is recommended only when optimal medical therapy fails to resolve chronic sinusitis, or when CT imaging confirms obstructive nasal polyps, anatomical blockage, or recurrent infections impacting breathing, smell, and sleep. The procedure is performed entirely through the nostrils with zero external incisions."
+        "a": "FESS is considered only after comprehensive medical therapy fails to resolve chronic sinusitis, or when CT imaging confirms obstructive polyps or anatomical blockage affecting breathing, smell, and sleep. It is performed entirely through the nostrils without external incisions."
       },
       "q2": {
-        "q": "What are the advantages of Coblation technology in tonsil, adenoid, and snoring surgery?",
-        "a": "Coblation uses low-temperature plasma energy (40–70°C vs. 400°C+ in conventional electrocautery), preserving surrounding healthy tissue, minimizing intraoperative bleeding, significantly reducing post-operative pain, and accelerating return to normal diet for both children and adults."
+        "q": "What are the clinical advantages of Coblation in tonsil, adenoid, and snoring surgery?",
+        "a": "Coblation uses low-temperature plasma energy (40–70°C compared with 400°C+ in conventional electrocautery), preserving healthy adjacent tissue, minimizing bleeding, markedly reducing post-operative pain, and supporting faster recovery."
       },
       "q3": {
-        "q": "Can eardrum repair (Tympanoplasty) be performed endoscopically without an incision behind the ear?",
-        "a": "Yes. Using transcanal endoscopic ear surgery (TEES) alongside microscopic techniques, many tympanoplasty and middle-ear procedures are completed directly through the ear canal without external post-auricular incisions, offering panoramic HD visualization and faster healing."
+        "q": "Can eardrum repair (Tympanoplasty) be performed without an incision behind the ear?",
+        "a": "Yes. Using transcanal endoscopic ear surgery alongside microsurgical techniques, many eardrum and middle-ear repairs are completed directly through the ear canal with zero external scar and rapid healing."
       },
       "q4": {
-        "q": "What records or scans should I bring to my first consultation?",
-        "a": "Please bring any prior CT scans (sinuses or temporal bone), hearing tests (audiogram/tympanometry), previous prescriptions, and a list of current medications. If you do not have prior imaging, Dr. Eslam performs an initial clinical/endoscopic exam first and orders only necessary investigations."
+        "q": "What medical records or scans should I bring to my first visit?",
+        "a": "Please bring any prior sinus or temporal bone CT scans, hearing tests (audiogram/tympanometry), and current medications. If you have no prior imaging, an initial clinical and endoscopic assessment is performed first."
       },
       "q5": {
-        "q": "How can I book an appointment or send a medical inquiry?",
-        "a": "Simply fill out the streamlined booking form on this page to send your details directly via WhatsApp (+20 101 414 5056), or tap the direct call button to confirm your preferred appointment slot."
+        "q": "How is an appointment confirmed?",
+        "a": "Submit the appointment request form on this page to message the official clinic WhatsApp (+20 101 414 5056) or call directly to confirm your slot and receive exact clinic directions."
       }
     }
   },
   "Footer": {
-    "aboutText": "Dr. Eslam Abdallah Mohammed Karima — Consultant Otolaryngologist (ENT) & Head & Neck Surgeon, Deputy Head of ENT Dept. & Head of Clinical Research at Kafr El-Sheikh General Hospital, SCFHS Accredited Consultant, and Official Egyptian Fellowship Trainer.",
-    "quickLinksTitle": "Quick Navigation",
-    "credentialsTitle": "Verified Licenses & Accreditations",
-    "contactTitle": "Direct Contact & Booking",
+    "aboutText": "Consultant Otolaryngologist (ENT) & Head & Neck Surgeon, Deputy Head of ENT Dept. & Head of Clinical Research at Kafr El-Sheikh General Hospital, SCFHS Accredited Consultant, and Official Egyptian Fellowship Trainer.",
+    "quickLinksTitle": "Navigation",
+    "credentialsTitle": "Official Accreditations",
+    "contactTitle": "Direct Contact",
     "cred1": "Saudi Commission (SCFHS): Consultant (Valid & Active)",
     "cred2": "DataFlow PSV Verified ID: 28708301501216",
-    "cred3": "Egyptian Ministry of Health License: No. 234549",
-    "cred4": "Consultant Reg: No. 170918 • Syndicate: No. 231549",
-    "cred5": "Official Egyptian Fellowship Trainer: No. 7410",
-    "emergencyNote": "For acute airway or severe ENT bleeding emergencies, please proceed immediately to the nearest hospital emergency department or call directly.",
-    "rights": "© All Rights Reserved — Dr. Eslam Abdallah Mohammed Karima ENT & Head-Neck Surgery Clinic.",
-    "downloadCv": "Download Official CV (PDF)"
+    "cred3": "Egyptian MOH License: No. 234549",
+    "cred4": "Consultant Reg: #170918 • Syndicate: #231549",
+    "cred5": "Official Fellowship Trainer: No. 7410",
+    "emergencyNote": "For acute airway obstruction or severe ENT bleeding emergencies, please proceed immediately to the nearest hospital emergency department.",
+    "rights": "© All Rights Reserved — Dr. Eslam Abdallah Mohammed Karima ENT Practice.",
+    "downloadCv": "Official Curriculum Vitae (PDF)"
   },
   "MobileBar": {
-    "bookNow": "Book Now",
+    "bookNow": "Book Appointment",
     "whatsapp": "WhatsApp",
     "callAria": "Call clinic directly"
   }

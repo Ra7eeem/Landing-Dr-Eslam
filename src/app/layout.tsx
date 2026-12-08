@@ -4,7 +4,9 @@ import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { Toaster } from "sonner";
+import { ThemeProvider } from "@/shared/components/ThemeProvider";
 import { BookingAndTransitionProvider } from "@/features/landing/context/BookingAndTransitionContext";
+import { isRtlLocale } from "@/i18n/config";
 import "./globals.css";
 
 const cairo = localFont({
@@ -32,11 +34,22 @@ const plusJakarta = localFont({
   display: "swap",
 });
 
+const notoDevanagari = localFont({
+  src: "./fonts/NotoSansDevanagari.woff2",
+  weight: "400 800",
+  style: "normal",
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0A164E",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
+    { media: "(prefers-color-scheme: dark)", color: "#090D16" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -44,15 +57,15 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
   title:
-    "د. إسلام عبد الله كريمة | استشاري جراحة الأنف والأذن والحنجرة وجراحات الرأس والرقبة — Dr. Eslam Karima",
+    "Dr. Eslam Abdallah Karima | Consultant Otolaryngologist (ENT) & Head-Neck Surgeon",
   description:
-    "عيادة د. إسلام عبد الله محمد كريمة — استشاري جراحة الأنف والأذن والحنجرة وجراحات الرأس والرقبة، نائب رئيس قسم الأنف والأذن ورئيس قسم الأبحاث الإكلينيكية بمستشفى كفر الشيخ العام، مدرب الزمالة المصرية، واستشاري معتمد بالهيئة السعودية للتخصصات الصحية (SCFHS).",
+    "Official medical practice of Dr. Eslam Abdallah Mohammed Karima — Consultant Otolaryngologist (ENT) & Head & Neck Surgeon, Deputy Head of ENT Dept. & Head of Clinical Research at Kafr El-Sheikh General Hospital, SCFHS Accredited Consultant, and Official Egyptian Fellowship Trainer.",
   openGraph: {
     type: "website",
     title:
-      "د. إسلام عبد الله محمد كريمة | استشاري جراحة الأنف والأذن والحنجرة — Dr. Eslam Karima",
+      "Dr. Eslam Abdallah Mohammed Karima | Consultant ENT & Head-Neck Surgeon",
     description:
-      "خبرة أكثر من 13 عاماً في جراحات مناظير الجيوب الأنفية، جراحات الأذن الميكروسكوبية والمنظارية، وجراحات الشخير والكوبليشن والرأس والرقبة.",
+      "Over 13 years of surgical and academic excellence in Endoscopic Sinus Surgery, Microscopic & Endoscopic Otology, Coblation Sleep Surgery, and Head & Neck Surgery.",
     images: [
       {
         url: "/profile-doctor.png",
@@ -67,22 +80,17 @@ export const metadata: Metadata = {
 async function IntlProviderShell({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   const messages = await getMessages();
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  const dir = isRtlLocale(locale) ? "rtl" : "ltr";
 
   return (
     <div
       dir={dir}
       lang={locale}
-      className="min-h-dvh flex flex-col bg-[#F8FAFC] text-[#0B192C]"
+      className="min-h-dvh flex flex-col bg-[#FAFAFA] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC] transition-colors duration-200"
     >
       <NextIntlClientProvider locale={locale} messages={messages}>
         <BookingAndTransitionProvider>{children}</BookingAndTransitionProvider>
-        <Toaster
-          position="top-center"
-          dir={dir}
-          richColors
-          closeButton
-        />
+        <Toaster position="top-center" dir={dir} richColors closeButton />
       </NextIntlClientProvider>
     </div>
   );
@@ -98,18 +106,22 @@ export default function RootLayout({
       lang="ar"
       dir="rtl"
       suppressHydrationWarning
-      className={`${cairo.variable} ${plusJakarta.variable} antialiased`}
+      className={`${cairo.variable} ${plusJakarta.variable} ${notoDevanagari.variable} antialiased`}
     >
-      <body className="min-h-dvh flex flex-col bg-[#F8FAFC] text-[#0B192C] selection:bg-[#F5B800]/30 selection:text-[#0A164E]">
-        <Suspense
-          fallback={
-            <div className="min-h-dvh bg-[#0A164E] flex items-center justify-center">
-              <div className="size-14 rounded-2xl border border-white/20 bg-white/10 animate-pulse" />
-            </div>
-          }
+      <body className="min-h-dvh flex flex-col bg-[#FAFAFA] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC] selection:bg-[#0F766E]/15 selection:text-[#0F766E] dark:selection:bg-[#2DD4BF]/20 dark:selection:text-[#2DD4BF]">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
         >
-          <IntlProviderShell>{children}</IntlProviderShell>
-        </Suspense>
+          <Suspense
+            fallback={
+              <div className="min-h-dvh bg-[#FAFAFA] dark:bg-[#090D16]" />
+            }
+          >
+            <IntlProviderShell>{children}</IntlProviderShell>
+          </Suspense>
+        </ThemeProvider>
       </body>
     </html>
   );
