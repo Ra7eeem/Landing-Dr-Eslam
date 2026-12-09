@@ -14,8 +14,8 @@ interface BrandLogoProps {
 }
 
 /**
- * Calm Swiss-style Clinic Identity integrating the extracted `/clinic-logo.svg`
- * with crisp Light & Dark mode typography.
+ * Clinic Emblem & Identity matching the Design System:
+ * Ink (#081554), Royal (#0B3BDB), Mustard (#D8BD4E), Paper (#F5F4EE)
  */
 export function BrandLogo({
   showText = true,
@@ -29,7 +29,7 @@ export function BrandLogo({
   const boxSize = {
     sm: 30,
     md: 36,
-    lg: 48,
+    lg: 46,
   }[size];
 
   const inner = (
@@ -41,7 +41,7 @@ export function BrandLogo({
     >
       <span
         style={{ width: boxSize, height: boxSize }}
-        className="relative flex shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white p-1.5 transition-colors duration-200 dark:border-slate-800 dark:bg-[#111827]"
+        className="relative flex shrink-0 items-center justify-center rounded-xl border border-[#081554]/15 bg-white p-1.5 transition-transform duration-200 group-hover:scale-105 dark:border-[#F5F4EE]/20 dark:bg-[#0B1346]"
       >
         <Image
           src="/clinic-logo.svg"
@@ -57,14 +57,14 @@ export function BrandLogo({
         <span className="flex flex-col min-w-0 text-start">
           <span
             className={cn(
-              "truncate font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] transition-colors",
-              size === "lg" ? "text-base sm:text-lg" : "text-sm sm:text-[15px]"
+              "font-display truncate font-bold tracking-tight text-[#081554] dark:text-[#F5F4EE] transition-colors",
+              size === "lg" ? "text-lg sm:text-xl" : "text-sm sm:text-base"
             )}
           >
             {t("doctorName")}
           </span>
           {showTagline && (
-            <span className="truncate text-xs text-slate-500 dark:text-slate-400">
+            <span className="truncate text-xs text-[#565D7D] dark:text-[#A7ABB5]">
               {t("clinicTagline")}
             </span>
           )}

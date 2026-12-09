@@ -90,163 +90,42 @@ export function BookingAndLocationsSection() {
   return (
     <section
       id="booking"
-      className="border-t border-slate-200/80 bg-white py-20 lg:py-32 dark:border-slate-800/80 dark:bg-[#0C121E]"
+      className="border-t border-[#081554]/14 bg-[#E3E6F1]/55 py-20 lg:py-28 dark:border-[#F5F4EE]/14 dark:bg-[#0B1346]/65"
     >
-      <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, ease: CALM_EASE }}
           className="max-w-3xl"
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F766E] dark:text-[#2DD4BF]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#0B3BDB] dark:text-[#D8BD4E]">
             {t("kicker")}
           </p>
-          <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+          <h2 className="font-display mt-2.5 text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#081554] dark:text-[#F5F4EE]">
             {t("title")}
           </h2>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#565D7D] dark:text-[#A7ABB5]">
             {t("subtitle")}
           </p>
         </motion.div>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Practice Locations, Map & Direct Contact (5 Cols) */}
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Logical Mobile Order: Booking Form FIRST (order-1 lg:order-2), Locations & Map SECOND (order-2 lg:order-1) */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.45, ease: CALM_EASE }}
-            className="lg:col-span-5 space-y-6"
+            className="order-1 lg:order-2 lg:col-span-7"
           >
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {t("locationsHeading")}
-            </h3>
-
-            {/* Hairline Location Selector List */}
-            <div className="divide-y divide-slate-200/80 border-y border-slate-200/80 dark:divide-slate-800/80 dark:border-slate-800/80">
-              {LOCATION_DATA.map((loc, idx) => {
-                const active = idx === activeLocationIdx;
-                return (
-                  <button
-                    key={loc.key}
-                    type="button"
-                    onClick={() => setActiveLocationIdx(idx)}
-                    className={cn(
-                      "w-full py-5 text-start transition-colors cursor-pointer",
-                      active ? "opacity-100" : "opacity-65 hover:opacity-95"
-                    )}
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h4 className="text-sm sm:text-base font-semibold text-[#0F172A] dark:text-white">
-                        {t(`locations.${loc.key}.name`)}
-                      </h4>
-                      <span
-                        className={cn(
-                          "shrink-0 text-xs font-medium",
-                          active
-                            ? "text-[#0F766E] dark:text-[#2DD4BF]"
-                            : "text-slate-400 dark:text-slate-500"
-                        )}
-                      >
-                        {t(`locations.${loc.key}.badge`)}
-                      </span>
-                    </div>
-
-                    <p className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-300">
-                      {t(`locations.${loc.key}.role`)}
-                    </p>
-
-                    {active && (
-                      <div className="mt-3 space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
-                        <div className="flex items-start gap-2">
-                          <MapPin className="mt-0.5 size-3.5 shrink-0 text-[#0F766E] dark:text-[#2DD4BF]" />
-                          <span>{t(`locations.${loc.key}.address`)}</span>
-                        </div>
-                        <div className="flex items-start gap-2">
-                          <Clock className="mt-0.5 size-3.5 shrink-0 text-slate-400" />
-                          <span>{t(`locations.${loc.key}.schedule`)}</span>
-                        </div>
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Clean Restrained Map Frame */}
-            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-[#FAFAFA] dark:border-slate-800 dark:bg-[#111827]">
-              <div className="relative h-52 w-full bg-slate-100 dark:bg-slate-900">
-                <iframe
-                  key={activeLoc.mapQuery}
-                  title={t(`locations.${activeLoc.key}.name`)}
-                  src={`https://www.google.com/maps?q=${activeLoc.mapQuery}&output=embed`}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-full w-full border-0 dark:opacity-85 dark:contrast-95"
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-slate-200/80 dark:border-slate-800/80">
-                <span className="truncate text-xs font-medium text-slate-600 dark:text-slate-300">
-                  {t(`locations.${activeLoc.key}.name`)}
-                </span>
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${activeLoc.mapQuery}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0F766E] hover:underline dark:text-[#2DD4BF]"
-                >
-                  <span>{t("openInMaps")}</span>
-                  <ArrowUpRight className="size-3.5" />
-                </a>
-              </div>
-            </div>
-
-            {/* Direct Contact Lines */}
-            <div className="space-y-3 pt-2 text-xs sm:text-sm">
-              <a
-                href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
-                className="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-3 text-slate-600 transition-colors hover:text-[#0F172A] dark:border-slate-800/80 dark:text-slate-300 dark:hover:text-white"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <PhoneCall className="size-4 text-[#0F766E] dark:text-[#2DD4BF]" />
-                  {t("directPhoneLabel")}
-                </span>
-                <span dir="ltr" className="font-mono font-semibold text-[#0F172A] dark:text-white">
-                  {DR_ESLAM_CONTACT.phoneDisplay}
-                </span>
-              </a>
-
-              <a
-                href={`mailto:${DR_ESLAM_CONTACT.email}`}
-                className="flex items-center justify-between gap-4 text-slate-600 transition-colors hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
-              >
-                <span className="inline-flex items-center gap-2 shrink-0">
-                  <Mail className="size-4 text-[#0F766E] dark:text-[#2DD4BF]" />
-                  {t("directEmailLabel")}
-                </span>
-                <span dir="ltr" className="truncate font-mono text-xs text-[#0F172A] dark:text-white">
-                  {DR_ESLAM_CONTACT.email}
-                </span>
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Calm Editorial Appointment Form (7 Cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.45, delay: 0.08, ease: CALM_EASE }}
-            className="lg:col-span-7"
-          >
-            <div className="rounded-2xl border border-slate-200/90 bg-[#FAFAFA] p-6 sm:p-10 dark:border-slate-800 dark:bg-[#111827]">
+            <div className="rounded-[28px] border border-[#081554]/15 bg-[#F5F4EE] p-6 sm:p-10 dark:border-[#F5F4EE]/15 dark:bg-[#050B2E]">
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#081554] dark:text-[#F5F4EE]">
                   {t("form.title")}
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs sm:text-sm text-[#565D7D] dark:text-[#A7ABB5]">
                   {t("form.subtitle")}
                 </p>
               </div>
@@ -254,7 +133,7 @@ export function BookingAndLocationsSection() {
               <form onSubmit={handleBookingSubmit} className="mt-8 space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-[#081554] dark:text-[#F5F4EE]">
                       {t("form.nameLabel")}
                     </label>
                     <Input
@@ -266,7 +145,7 @@ export function BookingAndLocationsSection() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-[#081554] dark:text-[#F5F4EE]">
                       {t("form.phoneLabel")}
                     </label>
                     <Input
@@ -282,13 +161,13 @@ export function BookingAndLocationsSection() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-[#081554] dark:text-[#F5F4EE]">
                     {t("form.serviceLabel")}
                   </label>
                   <select
                     value={effectiveService}
                     onChange={(e) => setSelectedService(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#0F172A] outline-none transition-colors focus:border-[#0F766E] dark:border-slate-800 dark:bg-[#0D1320] dark:text-[#F8FAFC] dark:focus:border-[#2DD4BF]"
+                    className="h-[52px] w-full rounded-xl border-[1.5px] border-[#081554] bg-white px-4 text-[15px] text-[#081554] outline-none transition-colors focus:border-[#0B3BDB] dark:border-[#F5F4EE]/25 dark:bg-[#0B1346] dark:text-[#F5F4EE] dark:focus:border-[#D8BD4E]"
                   >
                     {selectedService &&
                       !defaultServiceOptions.includes(selectedService) && (
@@ -305,7 +184,7 @@ export function BookingAndLocationsSection() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-[#081554] dark:text-[#F5F4EE]">
                     {t("form.visitTypeLabel")}
                   </label>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -321,10 +200,10 @@ export function BookingAndLocationsSection() {
                           type="button"
                           onClick={() => setVisitType(vt.id)}
                           className={cn(
-                            "h-10 rounded-xl border px-3 text-xs font-medium transition-colors cursor-pointer",
+                            "h-11 rounded-full border px-4 text-xs font-semibold transition-colors cursor-pointer",
                             active
-                              ? "border-[#0F172A] bg-[#0F172A] text-white dark:border-[#F8FAFC] dark:bg-[#F8FAFC] dark:text-[#090D16]"
-                              : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-[#0D1320] dark:text-slate-300 dark:hover:border-slate-700"
+                              ? "border-[#081554] bg-[#081554] text-[#F5F4EE] dark:border-[#D8BD4E] dark:bg-[#D8BD4E] dark:text-[#081554]"
+                              : "border-[#081554]/20 bg-white text-[#565D7D] hover:border-[#081554] dark:border-[#F5F4EE]/20 dark:bg-[#0B1346] dark:text-[#A7ABB5] dark:hover:border-[#D8BD4E]"
                           )}
                         >
                           {vt.label}
@@ -335,7 +214,7 @@ export function BookingAndLocationsSection() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-[#081554] dark:text-[#F5F4EE]">
                     {t("form.preferredDayLabel")}
                   </label>
                   <Input
@@ -346,7 +225,7 @@ export function BookingAndLocationsSection() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-[#081554] dark:text-[#F5F4EE]">
                     {t("form.notesLabel")}
                   </label>
                   <Textarea
@@ -360,7 +239,7 @@ export function BookingAndLocationsSection() {
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <button
                     type="submit"
-                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#0F766E] dark:bg-[#F8FAFC] dark:text-[#090D16] dark:hover:bg-[#2DD4BF] cursor-pointer"
+                    className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-[#081554] px-8 text-sm sm:text-base font-semibold text-[#F5F4EE] transition-opacity duration-200 hover:opacity-90 dark:bg-[#D8BD4E] dark:text-[#081554] cursor-pointer"
                   >
                     <MessageCircle className="size-4" />
                     <span>{t("form.submitBtn")}</span>
@@ -368,13 +247,137 @@ export function BookingAndLocationsSection() {
 
                   <a
                     href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
-                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0D1320] dark:text-slate-200 dark:hover:border-slate-700"
+                    className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-[#081554]/25 bg-white px-6 text-sm font-semibold text-[#081554] transition-colors hover:border-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#0B1346] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E]"
                   >
-                    <PhoneCall className="size-4 text-[#0F766E] dark:text-[#2DD4BF]" />
+                    <PhoneCall className="size-4 text-[#0B3BDB] dark:text-[#D8BD4E]" />
                     <span>{t("form.callInsteadBtn")}</span>
                   </a>
                 </div>
               </form>
+            </div>
+          </motion.div>
+
+          {/* Practice Locations, Map & Direct Contact (order-2 lg:order-1) */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: CALM_EASE }}
+            className="order-2 lg:order-1 lg:col-span-5 space-y-6"
+          >
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#565D7D] dark:text-[#A7ABB5]">
+              {t("locationsHeading")}
+            </h3>
+
+            <div className="divide-y divide-[#081554]/15 border-y border-[#081554]/15 dark:divide-[#F5F4EE]/15 dark:border-[#F5F4EE]/15">
+              {LOCATION_DATA.map((loc, idx) => {
+                const active = idx === activeLocationIdx;
+                return (
+                  <button
+                    key={loc.key}
+                    type="button"
+                    onClick={() => setActiveLocationIdx(idx)}
+                    className={cn(
+                      "w-full py-5 text-start transition-opacity cursor-pointer",
+                      active ? "opacity-100" : "opacity-60 hover:opacity-95"
+                    )}
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h4 className="text-sm sm:text-base font-semibold text-[#081554] dark:text-[#F5F4EE]">
+                        {t(`locations.${loc.key}.name`)}
+                      </h4>
+                      <span
+                        className={cn(
+                          "shrink-0 text-xs font-semibold",
+                          active
+                            ? "text-[#0B3BDB] dark:text-[#D8BD4E]"
+                            : "text-[#565D7D] dark:text-[#A7ABB5]"
+                        )}
+                      >
+                        {t(`locations.${loc.key}.badge`)}
+                      </span>
+                    </div>
+
+                    <p className="mt-1 text-xs font-medium text-[#565D7D] dark:text-[#A7ABB5]">
+                      {t(`locations.${loc.key}.role`)}
+                    </p>
+
+                    {active && (
+                      <div className="mt-3 space-y-1.5 text-xs text-[#565D7D] dark:text-[#A7ABB5]">
+                        <div className="flex items-start gap-2">
+                          <MapPin className="mt-0.5 size-3.5 shrink-0 text-[#0B3BDB] dark:text-[#D8BD4E]" />
+                          <span>{t(`locations.${loc.key}.address`)}</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <Clock className="mt-0.5 size-3.5 shrink-0 text-[#565D7D] dark:text-[#A7ABB5]" />
+                          <span>{t(`locations.${loc.key}.schedule`)}</span>
+                        </div>
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="overflow-hidden rounded-3xl border border-[#081554]/15 bg-[#F5F4EE] dark:border-[#F5F4EE]/15 dark:bg-[#050B2E]">
+              <div className="relative h-52 w-full bg-[#E3E6F1] dark:bg-[#0B1346]">
+                <iframe
+                  key={activeLoc.mapQuery}
+                  title={t(`locations.${activeLoc.key}.name`)}
+                  src={`https://www.google.com/maps?q=${activeLoc.mapQuery}&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-full w-full border-0 dark:opacity-85 dark:contrast-95"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-[#081554]/15 dark:border-[#F5F4EE]/15">
+                <span className="truncate text-xs font-medium text-[#081554] dark:text-[#F5F4EE]">
+                  {t(`locations.${activeLoc.key}.name`)}
+                </span>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${activeLoc.mapQuery}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0B3BDB] hover:underline dark:text-[#D8BD4E]"
+                >
+                  <span>{t("openInMaps")}</span>
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-2 text-xs sm:text-sm">
+              <a
+                href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
+                className="flex items-center justify-between gap-4 border-b border-[#081554]/15 pb-3 text-[#565D7D] transition-colors hover:text-[#081554] dark:border-[#F5F4EE]/15 dark:text-[#A7ABB5] dark:hover:text-[#F5F4EE]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <PhoneCall className="size-4 text-[#0B3BDB] dark:text-[#D8BD4E]" />
+                  {t("directPhoneLabel")}
+                </span>
+                <span
+                  dir="ltr"
+                  className="font-mono font-semibold text-[#081554] dark:text-[#F5F4EE]"
+                >
+                  {DR_ESLAM_CONTACT.phoneDisplay}
+                </span>
+              </a>
+
+              <a
+                href={`mailto:${DR_ESLAM_CONTACT.email}`}
+                className="flex items-center justify-between gap-4 text-[#565D7D] transition-colors hover:text-[#081554] dark:text-[#A7ABB5] dark:hover:text-[#F5F4EE]"
+              >
+                <span className="inline-flex items-center gap-2 shrink-0">
+                  <Mail className="size-4 text-[#0B3BDB] dark:text-[#D8BD4E]" />
+                  {t("directEmailLabel")}
+                </span>
+                <span
+                  dir="ltr"
+                  className="truncate font-mono text-xs text-[#081554] dark:text-[#F5F4EE]"
+                >
+                  {DR_ESLAM_CONTACT.email}
+                </span>
+              </a>
             </div>
           </motion.div>
         </div>

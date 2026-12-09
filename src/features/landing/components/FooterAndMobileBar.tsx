@@ -44,13 +44,13 @@ export function FooterAndMobileBar() {
 
   return (
     <>
-      <footer className="border-t border-slate-200/90 bg-white pt-16 pb-28 md:pb-16 dark:border-slate-800/90 dark:bg-[#070B12]">
-        <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-8 lg:px-12">
+      <footer className="border-t border-[#081554]/15 bg-[#E3E6F1] pt-16 pb-28 md:pb-16 dark:border-[#F5F4EE]/15 dark:bg-[#0B1346]">
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-            {/* Brand & Summary (4 Cols) */}
+            {/* Brand & Summary */}
             <div className="lg:col-span-4 space-y-4">
               <BrandLogo size="md" showTagline />
-              <p className="text-xs sm:text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="text-xs sm:text-sm leading-relaxed text-[#565D7D] dark:text-[#A7ABB5]">
                 {t("aboutText")}
               </p>
 
@@ -60,7 +60,7 @@ export function FooterAndMobileBar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Telegram Fellowship Channel"
-                  className="flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-slate-800 dark:text-slate-400 dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
+                  className="flex size-9 items-center justify-center rounded-full border border-[#081554]/20 bg-[#F5F4EE] text-[#081554] transition-colors hover:border-[#0B3BDB] hover:text-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#050B2E] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E] dark:hover:text-[#D8BD4E]"
                 >
                   <Send className="size-4" />
                 </a>
@@ -69,7 +69,7 @@ export function FooterAndMobileBar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube Surgical Demonstrations"
-                  className="flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-slate-800 dark:text-slate-400 dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
+                  className="flex size-9 items-center justify-center rounded-full border border-[#081554]/20 bg-[#F5F4EE] text-[#081554] transition-colors hover:border-[#0B3BDB] hover:text-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#050B2E] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E] dark:hover:text-[#D8BD4E]"
                 >
                   <YouTubeBrandIcon className="size-4" />
                 </a>
@@ -78,7 +78,7 @@ export function FooterAndMobileBar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook Health Education"
-                  className="flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-slate-800 dark:text-slate-400 dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
+                  className="flex size-9 items-center justify-center rounded-full border border-[#081554]/20 bg-[#F5F4EE] text-[#081554] transition-colors hover:border-[#0B3BDB] hover:text-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#050B2E] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E] dark:hover:text-[#D8BD4E]"
                 >
                   <FacebookBrandIcon className="size-4" />
                 </a>
@@ -89,7 +89,7 @@ export function FooterAndMobileBar() {
                   href="/cv/Dr-Eslam-Karima-CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] underline-offset-4 hover:text-[#0F766E] hover:underline dark:text-slate-200 dark:hover:text-[#2DD4BF]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#081554] underline decoration-[#D8BD4E] decoration-2 underline-offset-4 hover:text-[#0B3BDB] dark:text-[#F5F4EE] dark:hover:text-[#D8BD4E]"
                 >
                   <span>{t("downloadCv")}</span>
                   <ArrowUpRight className="size-3.5" />
@@ -97,17 +97,17 @@ export function FooterAndMobileBar() {
               </div>
             </div>
 
-            {/* Navigation (2 Cols) */}
+            {/* Quick Navigation */}
             <div className="lg:col-span-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:text-slate-200">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#081554] dark:text-[#F5F4EE]">
                 {t("quickLinksTitle")}
               </h3>
-              <ul className="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <ul className="mt-4 space-y-2.5 text-xs sm:text-sm text-[#565D7D] dark:text-[#A7ABB5]">
                 {quickLinks.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="transition-colors hover:text-[#0F172A] dark:hover:text-white"
+                      className="transition-colors hover:text-[#081554] dark:hover:text-[#F5F4EE]"
                     >
                       {link.label}
                     </a>
@@ -116,29 +116,29 @@ export function FooterAndMobileBar() {
               </ul>
             </div>
 
-            {/* Verified Accreditations (3 Cols) */}
+            {/* Verified Accreditations */}
             <div className="lg:col-span-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:text-slate-200">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#081554] dark:text-[#F5F4EE]">
                 {t("credentialsTitle")}
               </h3>
-              <ul className="mt-4 space-y-2.5 text-xs text-slate-500 dark:text-slate-400">
+              <ul className="mt-4 space-y-2.5 text-xs text-[#565D7D] dark:text-[#A7ABB5]">
                 {creds.map((cr, idx) => (
                   <li key={idx}>{cr}</li>
                 ))}
               </ul>
             </div>
 
-            {/* Direct Contact & Emergency Note (3 Cols) */}
+            {/* Contact */}
             <div className="lg:col-span-3 space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:text-slate-200">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#081554] dark:text-[#F5F4EE]">
                 {t("contactTitle")}
               </h3>
-              <div className="space-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <div className="space-y-2 text-xs sm:text-sm text-[#565D7D] dark:text-[#A7ABB5]">
                 <p>
                   <a
                     href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
                     dir="ltr"
-                    className="font-mono font-semibold text-[#0F172A] hover:text-[#0F766E] dark:text-slate-100 dark:hover:text-[#2DD4BF]"
+                    className="font-mono font-semibold text-[#081554] hover:text-[#0B3BDB] dark:text-[#F5F4EE] dark:hover:text-[#D8BD4E]"
                   >
                     {DR_ESLAM_CONTACT.phoneDisplay}
                   </a>
@@ -147,7 +147,7 @@ export function FooterAndMobileBar() {
                   <a
                     href={`mailto:${DR_ESLAM_CONTACT.email}`}
                     dir="ltr"
-                    className="font-mono text-xs hover:text-[#0F172A] dark:hover:text-white"
+                    className="font-mono text-xs hover:text-[#081554] dark:hover:text-[#F5F4EE]"
                   >
                     {DR_ESLAM_CONTACT.email}
                   </a>
@@ -155,24 +155,24 @@ export function FooterAndMobileBar() {
                 <p>{tHero("highlight3Title")}</p>
               </div>
 
-              <p className="pt-2 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+              <p className="pt-2 text-[11px] leading-relaxed text-[#565D7D]/85 dark:text-[#A7ABB5]/85">
                 {t("emergencyNote")}
               </p>
             </div>
           </div>
 
-          <div className="mt-14 border-t border-slate-200/80 pt-6 text-xs text-slate-400 dark:border-slate-800/80 dark:text-slate-500">
+          <div className="mt-14 border-t border-[#081554]/15 pt-6 text-xs text-[#565D7D] dark:border-[#F5F4EE]/15 dark:text-[#A7ABB5]">
             <p>{t("rights")}</p>
           </div>
         </div>
       </footer>
 
-      {/* Refined Theme-Aware Mobile Sticky Booking Bar (< 768px) */}
-      <div className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/90 bg-[#FAFAFA]/95 px-4 pt-2.5 pb-[calc(0.65rem+env(safe-area-inset-bottom))] backdrop-blur-md dark:border-slate-800/90 dark:bg-[#090D16]/95 md:hidden">
+      {/* Mobile Sticky Booking Bar (< 768px) */}
+      <div className="fixed bottom-0 inset-x-0 z-40 border-t border-[#081554]/15 bg-[#F5F4EE]/96 px-4 pt-2.5 pb-[calc(0.65rem+env(safe-area-inset-bottom))] backdrop-blur-md dark:border-[#F5F4EE]/15 dark:bg-[#050B2E]/96 md:hidden">
         <div className="mx-auto flex max-w-md items-center gap-2">
           <a
             href="#booking"
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 text-xs font-semibold text-white dark:bg-[#F8FAFC] dark:text-[#090D16]"
+            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#081554] px-4 text-xs font-semibold text-[#F5F4EE] dark:bg-[#D8BD4E] dark:text-[#081554]"
           >
             <Calendar className="size-3.5" />
             <span>{tMobile("bookNow")}</span>
@@ -182,16 +182,16 @@ export function FooterAndMobileBar() {
             href={`https://wa.me/${DR_ESLAM_CONTACT.whatsappNumber}?text=${whatsappMsg}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-[#0F172A] dark:border-slate-700 dark:bg-[#111827] dark:text-slate-100"
+            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[#081554]/20 bg-white px-4 text-xs font-semibold text-[#081554] dark:border-[#F5F4EE]/20 dark:bg-[#0B1346] dark:text-[#F5F4EE]"
           >
-            <MessageCircle className="size-3.5 text-[#0F766E] dark:text-[#2DD4BF]" />
+            <MessageCircle className="size-3.5 text-[#0B3BDB] dark:text-[#D8BD4E]" />
             <span>{tMobile("whatsapp")}</span>
           </a>
 
           <a
             href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
             aria-label={tMobile("callAria")}
-            className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#081554]/20 bg-white text-[#081554] dark:border-[#F5F4EE]/20 dark:bg-[#0B1346] dark:text-[#F5F4EE]"
           >
             <PhoneCall className="size-4" />
           </a>

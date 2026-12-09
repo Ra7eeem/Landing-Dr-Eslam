@@ -14,7 +14,7 @@ import { FooterAndMobileBar } from "./FooterAndMobileBar";
 
 export function LandingPageClient() {
   return (
-    <div className="relative min-h-dvh flex flex-col overflow-x-clip bg-[#FAFAFA] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC]">
+    <div className="relative min-h-dvh flex flex-col overflow-x-clip bg-[#F5F4EE] text-[#081554] dark:bg-[#050B2E] dark:text-[#F5F4EE]">
       <Navbar />
 
       <main className="flex-1">

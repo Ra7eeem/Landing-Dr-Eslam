@@ -4,29 +4,36 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fafafa;
-  --surface: #ffffff;
-  --surface-subtle: #f3f4f6;
-  --foreground: #0f172a;
-  --muted-foreground: #475569;
-  --border-hairline: #e2e8f0;
-  --accent-medical: #0f766e;
+  --ink: #081554;
+  --night: #050B2E;
+  --deep: #0B1346;
+  --royal: #0B3BDB;
+  --mustard: #D8BD4E;
+  --paper: #F5F4EE;
+  --mist: #E3E6F1;
+  --suit: #A7ABB5;
+  --slate-text: #565D7D;
+
+  --background: #F5F4EE;
+  --surface: #E3E6F1;
+  --foreground: #081554;
+  --muted-foreground: #565D7D;
+  --border-hairline: rgba(8, 21, 84, 0.16);
 }
 
 .dark {
-  --background: #090d16;
-  --surface: #111827;
-  --surface-subtle: #161f30;
-  --foreground: #f8fafc;
-  --muted-foreground: #94a3b8;
-  --border-hairline: #1e293b;
-  --accent-medical: #2dd4bf;
+  --background: #050B2E;
+  --surface: #0B1346;
+  --foreground: #F5F4EE;
+  --muted-foreground: #A7ABB5;
+  --border-hairline: rgba(245, 244, 238, 0.18);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-cairo: var(--font-cairo);
+  --font-reem: var(--font-reem-kufi);
+  --font-plex: var(--font-ibm-plex);
   --font-jakarta: var(--font-jakarta);
   --font-devanagari: var(--font-devanagari);
 }
@@ -49,10 +56,14 @@ body {
   transition: background-color 220ms ease, color 220ms ease;
 }
 
-/* Language-specific editorial typography */
 [lang="ar"],
 [dir="rtl"] {
-  font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-ibm-plex), system-ui, -apple-system, sans-serif;
+}
+
+[lang="ar"] .font-display,
+[dir="rtl"] .font-display {
+  font-family: var(--font-reem-kufi), var(--font-ibm-plex), sans-serif;
 }
 
 [lang="en"] {
@@ -63,7 +74,7 @@ body {
   font-family: var(--font-devanagari), var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-/* Subtle architectural scrollbar */
+/* Custom hairline scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 5px;
@@ -74,12 +85,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(86, 93, 125, 0.38);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 118, 110, 0.7);
+  background: #0B3BDB;
 }
 
 .no-scrollbar::-webkit-scrollbar {

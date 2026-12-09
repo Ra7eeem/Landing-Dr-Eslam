@@ -153,7 +153,7 @@ export function BookingAndTransitionProvider({
     >
       {children}
 
-      {/* Calm Editorial Branded Clinic Logo Transition Overlay (Theme-Aware) */}
+      {/* Branded Clinic Logo Language Switch Overlay (Paper/Ink in Light, Night/Mustard in Dark) */}
       <AnimatePresence>
         {overlayState.active && (
           <motion.div
@@ -164,7 +164,7 @@ export function BookingAndTransitionProvider({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#FAFAFA]/96 text-[#0F172A] dark:bg-[#090D16]/96 dark:text-[#F8FAFC] backdrop-blur-xl px-6 select-none"
+            className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#F5F4EE]/97 text-[#081554] dark:bg-[#050B2E]/97 dark:text-[#F5F4EE] backdrop-blur-xl px-6 select-none"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0, y: 8 }}
@@ -183,16 +183,16 @@ export function BookingAndTransitionProvider({
                     repeat: Infinity,
                     ease: "easeOut",
                   }}
-                  className="absolute inset-0 rounded-2xl border border-[#0F766E]/40 dark:border-[#2DD4BF]/40"
+                  className="absolute inset-0 rounded-2xl border border-[#0B3BDB]/40 dark:border-[#D8BD4E]/50"
                 />
                 <motion.div
-                  animate={{ scale: [1, 1.03, 1] }}
+                  animate={{ scale: [1, 1.04, 1] }}
                   transition={{
                     duration: 0.9,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="flex size-20 items-center justify-center rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-[#111827]"
+                  className="flex size-20 items-center justify-center rounded-2xl border border-[#081554]/15 bg-white p-3.5 shadow-sm dark:border-[#F5F4EE]/20 dark:bg-[#0B1346]"
                 >
                   <Image
                     src="/clinic-logo.svg"
@@ -205,20 +205,20 @@ export function BookingAndTransitionProvider({
                 </motion.div>
               </div>
 
-              <p className="mt-5 text-base sm:text-lg font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+              <p className="font-display mt-5 text-lg sm:text-xl font-bold tracking-tight text-[#081554] dark:text-[#F5F4EE]">
                 {TARGET_DOCTOR_NAMES[overlayState.target]}
               </p>
 
-              <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs font-medium text-[#565D7D] dark:text-[#A7ABB5]">
                 {switchingMessage}
               </p>
 
-              <div className="mt-4 h-px w-36 overflow-hidden bg-slate-200 dark:bg-slate-800">
+              <div className="mt-4 h-0.5 w-36 overflow-hidden rounded-full bg-[#E3E6F1] dark:bg-[#0B1346]">
                 <motion.div
                   initial={{ x: "-100%" }}
                   animate={{ x: "0%" }}
                   transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full w-full bg-[#0F766E] dark:bg-[#2DD4BF]"
+                  className="h-full w-full bg-[#081554] dark:bg-[#D8BD4E]"
                 />
               </div>
             </motion.div>
