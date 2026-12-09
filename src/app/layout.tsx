@@ -9,30 +9,20 @@ import { BookingAndTransitionProvider } from "@/features/landing/context/Booking
 import { isRtlLocale } from "@/i18n/config";
 import "./globals.css";
 
-const reemKufi = localFont({
+const cairo = localFont({
   src: [
     {
-      path: "./fonts/ReemKufi-500-arabic.woff2",
-      weight: "500",
+      path: "./fonts/Cairo-Arabic.woff2",
+      weight: "200 900",
       style: "normal",
     },
     {
-      path: "./fonts/ReemKufi-500-latin.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "./fonts/ReemKufi-700-arabic.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "./fonts/ReemKufi-700-latin.woff2",
-      weight: "700",
+      path: "./fonts/Cairo-Latin.woff2",
+      weight: "200 900",
       style: "normal",
     },
   ],
-  variable: "--font-reem-kufi",
+  variable: "--font-cairo",
   display: "swap",
 });
 
@@ -153,7 +143,7 @@ export default function RootLayout({
       lang="ar"
       dir="rtl"
       suppressHydrationWarning
-      className={`${reemKufi.variable} ${ibmPlexArabic.variable} ${plusJakarta.variable} ${notoDevanagari.variable} antialiased`}
+      className={`${cairo.variable} ${ibmPlexArabic.variable} ${plusJakarta.variable} ${notoDevanagari.variable} antialiased`}
     >
       <body className="min-h-dvh flex flex-col bg-[#F5F4EE] text-[#081554] dark:bg-[#050B2E] dark:text-[#F5F4EE] selection:bg-[#D8BD4E]/35 selection:text-[#081554] dark:selection:bg-[#D8BD4E]/30 dark:selection:text-[#F5F4EE]">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>

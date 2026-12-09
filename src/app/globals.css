@@ -18,7 +18,7 @@
   --surface: #E3E6F1;
   --foreground: #081554;
   --muted-foreground: #565D7D;
-  --border-hairline: rgba(8, 21, 84, 0.16);
+  --border-hairline: rgba(8, 21, 84, 0.14);
 }
 
 .dark {
@@ -26,13 +26,13 @@
   --surface: #0B1346;
   --foreground: #F5F4EE;
   --muted-foreground: #A7ABB5;
-  --border-hairline: rgba(245, 244, 238, 0.18);
+  --border-hairline: rgba(245, 244, 238, 0.16);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-reem: var(--font-reem-kufi);
+  --font-cairo: var(--font-cairo);
   --font-plex: var(--font-ibm-plex);
   --font-jakarta: var(--font-jakarta);
   --font-devanagari: var(--font-devanagari);
@@ -58,12 +58,13 @@ body {
 
 [lang="ar"],
 [dir="rtl"] {
-  font-family: var(--font-ibm-plex), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-ibm-plex), var(--font-cairo), system-ui, -apple-system, sans-serif;
 }
 
 [lang="ar"] .font-display,
 [dir="rtl"] .font-display {
-  font-family: var(--font-reem-kufi), var(--font-ibm-plex), sans-serif;
+  font-family: var(--font-cairo), var(--font-ibm-plex), sans-serif;
+  letter-spacing: -0.015em;
 }
 
 [lang="en"] {

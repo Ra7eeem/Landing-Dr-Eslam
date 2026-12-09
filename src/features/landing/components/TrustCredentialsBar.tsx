@@ -96,11 +96,12 @@ export function TrustCredentialsBar() {
 
   return (
     <section
+      id="credentials"
       aria-label="Credentials and Clinical Metrics"
       className="border-y border-[#081554]/14 bg-[#E3E6F1] dark:border-[#F5F4EE]/14 dark:bg-[#0B1346]"
     >
       <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        {/* 4-Metric Hairline Ledger */}
+        {/* Clean Architectural 4-Metric Ledger */}
         <div className="grid grid-cols-2 gap-y-8 py-10 sm:py-12 lg:grid-cols-4 lg:gap-y-0">
           {stats.map((stat, idx) => (
             <div
@@ -110,7 +111,7 @@ export function TrustCredentialsBar() {
               <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#081554] dark:text-[#F5F4EE]">
                 <AnimatedNumber target={stat.value} suffix={stat.suffix} />
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#081554] dark:text-[#F5F4EE]">
+              <p className="mt-1.5 text-sm font-semibold text-[#081554] dark:text-[#F5F4EE]">
                 {stat.label}
               </p>
               <p className="mt-0.5 text-xs text-[#565D7D] dark:text-[#A7ABB5]">
@@ -120,7 +121,7 @@ export function TrustCredentialsBar() {
           ))}
         </div>
 
-        {/* Verified Licenses Strip */}
+        {/* Hairline Primary-Source Accreditations Strip */}
         <div className="grid gap-6 border-t border-[#081554]/14 py-8 dark:border-[#F5F4EE]/14 lg:grid-cols-3 lg:gap-8">
           {verifications.map((item) => (
             <div key={item.id} className="flex items-start gap-3">

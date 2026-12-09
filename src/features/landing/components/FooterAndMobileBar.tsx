@@ -44,7 +44,7 @@ export function FooterAndMobileBar() {
 
   return (
     <>
-      <footer className="border-t border-[#081554]/15 bg-[#E3E6F1] pt-16 pb-28 md:pb-16 dark:border-[#F5F4EE]/15 dark:bg-[#0B1346]">
+      <footer className="border-t border-[#081554]/14 bg-[#F5F4EE] pt-16 pb-28 md:pb-16 dark:border-[#F5F4EE]/14 dark:bg-[#050B2E]">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
             {/* Brand & Summary */}
@@ -60,7 +60,7 @@ export function FooterAndMobileBar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Telegram Fellowship Channel"
-                  className="flex size-9 items-center justify-center rounded-full border border-[#081554]/20 bg-[#F5F4EE] text-[#081554] transition-colors hover:border-[#0B3BDB] hover:text-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#050B2E] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E] dark:hover:text-[#D8BD4E]"
+                  className="flex size-9 items-center justify-center rounded-full border border-[#081554]/20 bg-white text-[#081554] transition-colors hover:border-[#0B3BDB] hover:text-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#0B1346] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E] dark:hover:text-[#D8BD4E]"
                 >
                   <Send className="size-4" />
                 </a>
@@ -69,7 +69,7 @@ export function FooterAndMobileBar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube Surgical Demonstrations"
-                  className="flex size-9 items-center justify-center rounded-full border border-[#081554]/20 bg-[#F5F4EE] text-[#081554] transition-colors hover:border-[#0B3BDB] hover:text-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#050B2E] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E] dark:hover:text-[#D8BD4E]"
+                  className="flex size-9 items-center justify-center rounded-full border border-[#081554]/20 bg-white text-[#081554] transition-colors hover:border-[#0B3BDB] hover:text-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#0B1346] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E] dark:hover:text-[#D8BD4E]"
                 >
                   <YouTubeBrandIcon className="size-4" />
                 </a>
@@ -78,7 +78,7 @@ export function FooterAndMobileBar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook Health Education"
-                  className="flex size-9 items-center justify-center rounded-full border border-[#081554]/20 bg-[#F5F4EE] text-[#081554] transition-colors hover:border-[#0B3BDB] hover:text-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#050B2E] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E] dark:hover:text-[#D8BD4E]"
+                  className="flex size-9 items-center justify-center rounded-full border border-[#081554]/20 bg-white text-[#081554] transition-colors hover:border-[#0B3BDB] hover:text-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#0B1346] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E] dark:hover:text-[#D8BD4E]"
                 >
                   <FacebookBrandIcon className="size-4" />
                 </a>
@@ -136,11 +136,13 @@ export function FooterAndMobileBar() {
               <div className="space-y-2 text-xs sm:text-sm text-[#565D7D] dark:text-[#A7ABB5]">
                 <p>
                   <a
-                    href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
+                    href={`https://wa.me/${DR_ESLAM_CONTACT.whatsappNumber}?text=${whatsappMsg}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     dir="ltr"
-                    className="font-mono font-semibold text-[#081554] hover:text-[#0B3BDB] dark:text-[#F5F4EE] dark:hover:text-[#D8BD4E]"
+                    className="font-mono font-semibold text-[#081554] underline decoration-[#D8BD4E] decoration-2 underline-offset-4 hover:text-[#0B3BDB] dark:text-[#F5F4EE] dark:hover:text-[#D8BD4E]"
                   >
-                    {DR_ESLAM_CONTACT.phoneDisplay}
+                    {DR_ESLAM_CONTACT.phoneDisplay} (WhatsApp)
                   </a>
                 </p>
                 <p>
@@ -161,7 +163,7 @@ export function FooterAndMobileBar() {
             </div>
           </div>
 
-          <div className="mt-14 border-t border-[#081554]/15 pt-6 text-xs text-[#565D7D] dark:border-[#F5F4EE]/15 dark:text-[#A7ABB5]">
+          <div className="mt-14 border-t border-[#081554]/14 pt-6 text-xs text-[#565D7D] dark:border-[#F5F4EE]/14 dark:text-[#A7ABB5]">
             <p>{t("rights")}</p>
           </div>
         </div>

@@ -9,7 +9,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  PhoneCall,
 } from "lucide-react";
 import { toast } from "sonner";
 import { DR_ESLAM_CONTACT } from "@/data/dr-eslam-data";
@@ -112,7 +111,7 @@ export function BookingAndLocationsSection() {
         </motion.div>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Logical Mobile Order: Booking Form FIRST (order-1 lg:order-2), Locations & Map SECOND (order-2 lg:order-1) */}
+          {/* Logical Mobile Order: WhatsApp Booking Form FIRST (order-1 lg:order-2) */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -236,28 +235,20 @@ export function BookingAndLocationsSection() {
                   />
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div className="pt-2">
                   <button
                     type="submit"
-                    className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-[#081554] px-8 text-sm sm:text-base font-semibold text-[#F5F4EE] transition-opacity duration-200 hover:opacity-90 dark:bg-[#D8BD4E] dark:text-[#081554] cursor-pointer"
+                    className="inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-[#081554] px-8 text-sm sm:text-base font-semibold text-[#F5F4EE] transition-opacity duration-200 hover:opacity-90 dark:bg-[#D8BD4E] dark:text-[#081554] cursor-pointer"
                   >
                     <MessageCircle className="size-4" />
                     <span>{t("form.submitBtn")}</span>
                   </button>
-
-                  <a
-                    href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
-                    className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-[#081554]/25 bg-white px-6 text-sm font-semibold text-[#081554] transition-colors hover:border-[#0B3BDB] dark:border-[#F5F4EE]/20 dark:bg-[#0B1346] dark:text-[#F5F4EE] dark:hover:border-[#D8BD4E]"
-                  >
-                    <PhoneCall className="size-4 text-[#0B3BDB] dark:text-[#D8BD4E]" />
-                    <span>{t("form.callInsteadBtn")}</span>
-                  </a>
                 </div>
               </form>
             </div>
           </motion.div>
 
-          {/* Practice Locations, Map & Direct Contact (order-2 lg:order-1) */}
+          {/* Practice Locations, Map & WhatsApp Contact (order-2 lg:order-1) */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -348,16 +339,18 @@ export function BookingAndLocationsSection() {
 
             <div className="space-y-3 pt-2 text-xs sm:text-sm">
               <a
-                href={`tel:${DR_ESLAM_CONTACT.phoneRaw}`}
+                href={`https://wa.me/${DR_ESLAM_CONTACT.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center justify-between gap-4 border-b border-[#081554]/15 pb-3 text-[#565D7D] transition-colors hover:text-[#081554] dark:border-[#F5F4EE]/15 dark:text-[#A7ABB5] dark:hover:text-[#F5F4EE]"
               >
                 <span className="inline-flex items-center gap-2">
-                  <PhoneCall className="size-4 text-[#0B3BDB] dark:text-[#D8BD4E]" />
+                  <MessageCircle className="size-4 text-[#0B3BDB] dark:text-[#D8BD4E]" />
                   {t("directPhoneLabel")}
                 </span>
                 <span
                   dir="ltr"
-                  className="font-mono font-semibold text-[#081554] dark:text-[#F5F4EE]"
+                  className="font-mono font-semibold text-[#081554] underline decoration-[#D8BD4E] decoration-2 underline-offset-4 dark:text-[#F5F4EE]"
                 >
                   {DR_ESLAM_CONTACT.phoneDisplay}
                 </span>

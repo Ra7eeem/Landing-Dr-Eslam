@@ -14,7 +14,6 @@ export function ServicesSection() {
   const { bookSpecificService } = useLandingContext();
   const [activeTab, setActiveTab] = useState<string>("all");
 
-  // Each specialty takes its square accent color from the clinic logo
   const categories = [
     {
       id: "rhinology",
@@ -139,41 +138,42 @@ export function ServicesSection() {
         {/* Animated Underline Filter Tabs */}
         <div className="mt-10 border-b border-[#081554]/15 dark:border-[#F5F4EE]/15 -mx-5 px-5 sm:mx-0 sm:px-0">
           <div className="no-scrollbar flex items-center gap-6 sm:gap-8 overflow-x-auto">
-            {[{ id: "all", label: t("tabAll") }, ...categories.map((c) => ({ id: c.id, label: c.tabLabel }))].map(
-              (tab) => {
-                const active = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={cn(
-                      "relative shrink-0 pb-3.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer",
-                      active
-                        ? "text-[#081554] font-semibold dark:text-[#F5F4EE]"
-                        : "text-[#565D7D] hover:text-[#081554] dark:text-[#A7ABB5] dark:hover:text-[#F5F4EE]"
-                    )}
-                  >
-                    {tab.label}
-                    {active && (
-                      <motion.span
-                        layoutId="serviceTabIndicator"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 32,
-                        }}
-                        className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[#0B3BDB] dark:bg-[#D8BD4E]"
-                      />
-                    )}
-                  </button>
-                );
-              }
-            )}
+            {[
+              { id: "all", label: t("tabAll") },
+              ...categories.map((c) => ({ id: c.id, label: c.tabLabel })),
+            ].map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={cn(
+                    "relative shrink-0 pb-3.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer",
+                    active
+                      ? "text-[#081554] font-semibold dark:text-[#F5F4EE]"
+                      : "text-[#565D7D] hover:text-[#081554] dark:text-[#A7ABB5] dark:hover:text-[#F5F4EE]"
+                  )}
+                >
+                  {tab.label}
+                  {active && (
+                    <motion.span
+                      layoutId="serviceTabIndicator"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
+                      className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[#0B3BDB] dark:bg-[#D8BD4E]"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Specialty Prospectus Rows */}
+        {/* Clean Editorial Specialty Prospectus Rows */}
         <div className="divide-y divide-[#081554]/15 dark:divide-[#F5F4EE]/15">
           {visibleCategories.map((cat) => (
             <motion.article
@@ -189,7 +189,6 @@ export function ServicesSection() {
                 <div className="lg:col-span-5 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-3">
-                      {/* Logo Square Accent */}
                       <span
                         aria-hidden="true"
                         className={cn("size-3.5 rounded-[4px]", cat.squareColor)}

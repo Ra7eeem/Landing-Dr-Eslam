@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/lib/utils";
 
@@ -14,8 +13,9 @@ interface BrandLogoProps {
 }
 
 /**
- * Clinic Emblem & Identity matching the Design System:
- * Ink (#081554), Royal (#0B3BDB), Mustard (#D8BD4E), Paper (#F5F4EE)
+ * Clinic Logo matching Main.dc.html & Dark.dc.html:
+ * Light: #081554, #0B3BDB, #D8BD4E, #081554
+ * Dark:  #2A3A8C, #0B3BDB, #D8BD4E, #2A3A8C
  */
 export function BrandLogo({
   showText = true,
@@ -26,11 +26,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const t = useTranslations("Brand");
 
-  const boxSize = {
-    sm: 30,
-    md: 36,
-    lg: 46,
-  }[size];
+  const squareSize = size === "lg" ? "size-5" : size === "sm" ? "size-3.5" : "size-4";
 
   const inner = (
     <span
@@ -40,16 +36,22 @@ export function BrandLogo({
       )}
     >
       <span
-        style={{ width: boxSize, height: boxSize }}
-        className="relative flex shrink-0 items-center justify-center rounded-xl border border-[#081554]/15 bg-white p-1.5 transition-transform duration-200 group-hover:scale-105 dark:border-[#F5F4EE]/20 dark:bg-[#0B1346]"
+        aria-hidden="true"
+        className="grid grid-cols-2 gap-[3px] shrink-0 transition-transform duration-200 group-hover:scale-105"
       >
-        <Image
-          src="/clinic-logo.svg"
-          alt={t("doctorName")}
-          width={boxSize}
-          height={boxSize}
-          unoptimized
-          className="h-full w-full object-contain"
+        <span
+          className={cn(
+            squareSize,
+            "rounded-[3px] bg-[#081554] dark:bg-[#2A3A8C] transition-colors"
+          )}
+        />
+        <span className={cn(squareSize, "rounded-[3px] bg-[#0B3BDB]")} />
+        <span className={cn(squareSize, "rounded-[3px] bg-[#D8BD4E]")} />
+        <span
+          className={cn(
+            squareSize,
+            "rounded-[3px] bg-[#081554] dark:bg-[#2A3A8C] transition-colors"
+          )}
         />
       </span>
 
@@ -58,7 +60,7 @@ export function BrandLogo({
           <span
             className={cn(
               "font-display truncate font-bold tracking-tight text-[#081554] dark:text-[#F5F4EE] transition-colors",
-              size === "lg" ? "text-lg sm:text-xl" : "text-sm sm:text-base"
+              size === "lg" ? "text-xl sm:text-2xl" : "text-lg sm:text-[21px]"
             )}
           >
             {t("doctorName")}
